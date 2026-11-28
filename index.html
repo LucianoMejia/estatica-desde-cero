@@ -9,12 +9,12 @@
 <title>Estática desde Cero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Ruta de aprendizaje de estática: módulos con ejemplos gráficos y preguntas para avanzar.">
-<link rel="stylesheet" href="styles.css?v=20261108b">
+<link rel="stylesheet" href="styles.css?v=20261128e">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
 <body>
-<div class="nav-wrap"><nav class="glass" aria-label="Secciones"><span class="brand">Estática</span><div class="tabs-nav"><a href="./" aria-current="page">Aprende</a><a href="ejercicios.html">Ejercicios</a><a href="material.html">Videos y fórmulas</a></div><div class="prog" title="Módulos completados"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="track" cx="13" cy="13" r="10"/><circle class="val" id="ring" cx="13" cy="13" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg><span id="progtxt">0/9</span></div></nav></div>
+<div class="nav-wrap"><nav class="glass" aria-label="Secciones"><span class="brand">Estática</span><div class="tabs-nav"><a href="./" aria-current="page">Aprende</a><a href="ejercicios.html">Ejercicios</a><a href="material.html">Videos y fórmulas</a></div><div class="prog" title="Módulos completados"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="track" cx="13" cy="13" r="10"/><circle class="val" id="ring" cx="13" cy="13" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg><span id="progtxt">0/10</span></div></nav></div>
 <main>
   <header class="page-hero glass">
     <span class="num">RUTA DE APRENDIZAJE</span>
@@ -108,7 +108,7 @@
 
   <section class="mod glass" id="m4">
     <div class="mod-head"><div><span class="num">MÓDULO 04</span><h2>El diagrama de cuerpo libre (DCL)</h2></div></div>
-    <div class="prose"><p>Es el paso más importante del examen. Si el DCL está bien, lo demás es álgebra. Si está mal, nada sale bien aunque las cuentas sean perfectas.</p></div>
+    <div class="prose"><p>Es el paso más importante para resolver cualquier problema de estática. Si el DCL está bien, lo demás es álgebra. Si está mal, nada sale bien aunque las cuentas sean perfectas.</p></div>
     <div class="concept wide"><div class="ctext"><h3>De la figura al DCL</h3><ol class="clean"><li><b>Aísla</b> el cuerpo: dibújalo solo, sin piso, pared ni apoyos.</li><li><b>Pon los ejes</b> x e y.</li><li><b>Dibuja las cargas</b>: peso, fuerzas puntuales, cargas distribuidas (como su resultante) y pares.</li><li><b>Cambia cada apoyo por sus reacciones</b> (tabla de abajo). Si no sabes el sentido, supónlo.</li><li><b>Acota</b> distancias y ángulos.</li><li><b>Cuenta incógnitas</b>: en 2D, máximo 3 por cuerpo.</li></ol></div><div class="pair"><div class="fig"><span class="cap">Problema</span><div data-lf="dcl_fig"></div></div><div class="fig"><span class="cap">DCL</span><div data-lf="dcl_dcl"></div></div></div></div>
     <h3>Tipos de apoyo y sus reacciones</h3>
     <div class="tbl"><table>
@@ -460,6 +460,104 @@
     <div class="quiz"></div>
   </section>
 
+  <section class="mod glass" id="m10">
+    <div class="mod-head"><div><span class="num">MÓDULO 10</span><h2>Momento de inercia de área</h2></div></div>
+    <div class="prose"><p>El momento de inercia \(I\) mide <b>qué tan lejos de un eje está repartida el área</b> de una sección. Cada pedacito de área cuenta con su distancia <b>al cuadrado</b>, así que el área lejana pesa mucho más que la cercana. Es el número que dice qué tanto se resiste una viga a doblarse.</p><p>Aquí no hace falta integrar: todo se resuelve con la <b>tabla de figuras</b> y el <b>teorema de Steiner</b>.</p></div>
+    <div class="concept"><div class="ctext"><h3>1. La idea: parada o acostada</h3><p>Las dos secciones tienen la misma área, pero la parada tiene el material más lejos del eje x. Por eso su momento de inercia es <b>9 veces mayor</b> y se dobla mucho menos.</p><p>Esa es la razón por la que las vigas se ponen paradas y las vigas I llevan casi todo el material arriba y abajo.</p><p class="mini"><b>Unidades:</b> longitud a la cuarta (\(\text{mm}^4\), \(\text{cm}^4\), \(\text{m}^4\)). El momento de inercia <b>nunca es negativo</b>.</p></div><div class="fig" data-lf="inQue"></div></div>
+    <div class="concept wide"><div class="ctext"><h3>2. Qué significa cada símbolo</h3><p>Antes de resolver, ten claro qué es cada letra que aparece en los ejercicios.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Símbolo</th><th>Nombre</th><th>Qué es</th></tr></thead>
+        <tbody>
+          <tr><td>\(I_x\)</td><td>Momento de inercia respecto al eje x</td><td>Mide qué tan lejos está el área del eje <b>horizontal</b>, así que depende de las distancias verticales.</td></tr>
+          <tr><td>\(I_y\)</td><td>Momento de inercia respecto al eje y</td><td>Lo mismo respecto al eje <b>vertical</b>: depende de las distancias horizontales.</td></tr>
+          <tr><td>\(\bar I\)</td><td>Momento de inercia centroidal</td><td>Respecto a un eje que pasa por el <b>centroide</b> de la figura. Es el que da la tabla y siempre es el más pequeño.</td></tr>
+          <tr><td>\(A\)</td><td>Área</td><td>El área de la figura o de cada pieza, en \(\text{mm}^2\) o \(\text{m}^2\).</td></tr>
+          <tr><td>\(\bar y\)</td><td>Altura del centroide</td><td>Altura del punto de equilibrio del área, medida desde una referencia (casi siempre la base).</td></tr>
+          <tr><td>\(d\)</td><td>Distancia entre ejes</td><td>Distancia del centroide de la pieza al eje donde te piden \(I\). Se usa en Steiner.</td></tr>
+          <tr><td>\(b,\ h\)</td><td>Base y altura</td><td>\(h\) es la medida <b>perpendicular al eje</b>: es la que va al cubo.</td></tr>
+          <tr><td>\(k\)</td><td>Radio de giro</td><td>La distancia a la que habría que concentrar toda el área para tener el mismo \(I\).</td></tr>
+          <tr><td>\(J\)</td><td>Momento polar</td><td>Momento respecto a un <b>punto</b>: \(J = I_x + I_y\). Se usa en torsión.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="concept"><div class="ctext"><h3>3. La medida que va al cubo</h3><p>En la fórmula del rectángulo, la medida que va al cubo es la <b>perpendicular al eje</b>. Para \(I_x\) (eje horizontal) es la altura. Para \(I_y\) se intercambian.</p><div class="formula">\(\bar I_x = \dfrac{b\,h^3}{12}\qquad \bar I_y = \dfrac{h\,b^3}{12}\)</div><p class="mini"><b>Error típico:</b> poner al cubo la base. Pregúntate siempre cuál medida se aleja del eje.</p></div><div class="fig" data-lf="inH"></div></div>
+    <div class="concept wide"><div class="ctext"><h3>4. Tabla de figuras básicas</h3><p>No tienes que deducir estas fórmulas: salen de tablas. En los dibujos, la línea punteada es el eje <b>centroidal</b> y la línea gruesa es la <b>base o borde</b>.</p></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Figura</th><th>Dibujo</th><th>Centroidal \(\bar I_x\)</th><th>Base o borde</th><th>Centroide</th></tr></thead>
+        <tbody>
+          <tr><td>Rectángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><rect class="secA" x="22" y="10" width="40" height="30"/><line class="chain" x1="8" y1="25" x2="76" y2="25"/><line class="axl" x1="8" y1="40" x2="76" y2="40"/></svg></td><td>\(\dfrac{b h^3}{12}\)</td><td>\(\dfrac{b h^3}{3}\)</td><td>\(h/2\)</td></tr>
+          <tr><td>Triángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><polygon class="secA" points="20,42 64,42 42,9"/><line class="chain" x1="8" y1="31" x2="76" y2="31"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(\dfrac{b h^3}{36}\)</td><td>\(\dfrac{b h^3}{12}\)</td><td>\(h/3\) desde la base</td></tr>
+          <tr><td>Círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="17"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\dfrac{\pi r^4}{4}\)</td><td>—</td><td>En el centro</td></tr>
+          <tr><td>Semicírculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M22,42 A20,20 0 0 1 62,42 Z"/><line class="chain" x1="8" y1="33.5" x2="76" y2="33.5"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(0.1098\,r^4\)</td><td>\(\dfrac{\pi r^4}{8}\) (diámetro)</td><td>\(\dfrac{4r}{3\pi}\) del diámetro</td></tr>
+          <tr><td>Cuarto de círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M28,46 L28,12 A34,34 0 0 1 62,46 Z"/><line class="chain" x1="8" y1="31.6" x2="76" y2="31.6"/><line class="axl" x1="8" y1="46" x2="76" y2="46"/></svg></td><td>\(0.0549\,r^4\)</td><td>\(\dfrac{\pi r^4}{16}\) (borde recto)</td><td>\(\dfrac{4r}{3\pi}\) de cada borde</td></tr>
+          <tr><td>Anillo o tubo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="18"/><circle class="hole2" cx="42" cy="27" r="9"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\dfrac{\pi (R^4 - r^4)}{4}\)</td><td>—</td><td>En el centro</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mini"><b>Momento polar del círculo:</b> \(J = \pi r^4/2\). Para \(I_y\) del rectángulo usa \(h b^3/12\).</p>
+    </div>
+    <div class="concept"><div class="ctext"><h3>5. Centroide de una figura compuesta</h3><p>Si la sección está hecha de varias piezas, primero hay que saber dónde está su centroide. Mide la altura del centroide de cada pieza desde la base y haz un promedio pesado por el área:</p><div class="formula">\(\bar y = \dfrac{\Sigma A_i\,\bar y_i}{\Sigma A_i}\)</div><p class="mini"><b>Comprobación rápida:</b> el centroide queda más cerca de donde hay más área. En una T, queda cerca del patín.</p></div><div class="fig" data-lf="inCentro"></div></div>
+    <div class="concept"><div class="ctext"><h3>6. Teorema de ejes paralelos (Steiner)</h3><p>La tabla da \(\bar I\) respecto al eje que pasa por el centroide. Para pasarlo a otro eje <b>paralelo</b>, se suma el área por la distancia al cuadrado:</p><div class="formula">\(I_x = \bar I + A\,d^2\)</div><ul class="clean"><li>Siempre se parte del eje <b>centroidal</b> de la pieza.</li><li>\(d\) se mide desde el <b>centroide de la pieza</b>, no desde su borde.</li><li>\(A\,d^2\) siempre suma, así que el \(\bar I\) es el mínimo.</li></ul></div><div class="fig" data-lf="inSteiner"></div></div>
+    <div class="concept wide" id="in-lab"><div class="ctext"><h3>7. Pruébalo tú: aleja el eje</h3><p>Un rectángulo y un eje horizontal x. Cambia la base, la altura y la distancia \(d\) entre su centroide y el eje. Fíjate en dos cosas: \(h\) pesa mucho más que \(b\), y al alejar el eje el término \(A\,d^2\) se vuelve casi todo el resultado.</p></div>
+      <div class="lab-wrap"><div class="fig"><svg id="ilab" viewBox="0 0 340 250" role="img" aria-label="Rectángulo que se aleja del eje x"></svg></div>
+        <div class="lab-ctrl">
+          <label for="ib">Base b: <b><output id="ibo"></output></b></label><input type="range" id="ib" min="10" max="120" step="10" value="60">
+          <label for="ih">Altura h: <b><output id="iho"></output></b></label><input type="range" id="ih" min="10" max="120" step="10" value="20">
+          <label for="idd">Distancia d: <b><output id="ido"></output></b></label><input type="range" id="idd" min="0" max="100" step="10" value="40">
+          <div class="lab-pre"><button type="button" class="chip" data-ip="20,60,0">Parado</button><button type="button" class="chip" data-ip="60,20,0">Acostado</button><button type="button" class="chip" data-ip="60,20,40">Lejos del eje</button><button type="button" class="chip" data-ip="100,20,70">Patín de una viga</button></div>
+          <div class="mres" id="ires" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="concept"><div class="ctext"><h3>8. Huecos: área negativa</h3><p>Si la sección tiene un agujero, calcula la figura llena y réstale el agujero como si fuera una pieza con área negativa.</p><div class="formula">\(I = I_{\text{lleno}} - \left(\bar I_h + A_h\,d^2\right)\)</div><p class="mini"><b>Ojo:</b> al hueco se le resta <b>todo</b>, su \(\bar I\) y también su \(A\,d^2\). Lo mismo con su área cuando calcules el centroide.</p></div><div class="fig" data-lf="inHueco"></div></div>
+    <div class="concept"><div class="ctext"><h3>9. Radio de giro y momento polar</h3><p>El radio de giro \(k\) es la distancia a la que habría que poner toda el área, como una franja delgada, para obtener el mismo \(I\).</p><div class="formula">\(k = \sqrt{\dfrac{I}{A}}\qquad J_O = I_x + I_y\)</div><p class="mini">El momento polar \(J\) se calcula respecto a un punto y aparece en torsión de ejes. Steiner también funciona: \(J_O = \bar J + A\,d^2\).</p></div><div class="fig" data-lf="inGiro"></div></div>
+    <div class="concept wide"><div class="ctext"><h3>10. El método en 6 pasos</h3><ol class="clean"><li><b>Lee qué eje te piden:</b> el centroidal, la base o un eje dado.</li><li><b>Divide la sección</b> en piezas de la tabla. Los huecos van con signo negativo.</li><li><b>Mide desde la base</b> la altura \(\bar y_i\) del centroide de cada pieza.</li><li><b>Calcula el centroide total</b> \(\bar y\), si te piden el eje centroidal.</li><li><b>Para cada pieza:</b> \(d_i = |\bar y - \bar y_i|\) e \(I_i = \bar I_i + A_i\,d_i^2\).</li><li><b>Suma</b> todas las piezas y resta los huecos.</li></ol><p class="mini"><b>Consejo:</b> organiza todo en una tabla con las columnas Pieza · \(A\) · \(\bar y_i\) · \(A\bar y_i\) · \(\bar I\) · \(d\) · \(A d^2\) · \(I\).</p></div></div>
+    <h3 class="sub">Ejemplos resueltos</h3>
+    <article class="ex">
+      <span class="tag">Ejemplo 9 · Sección en T</span>
+      <div class="ex-top">
+        <p class="q">Una viga tiene sección en T: un patín de 100 × 20 mm encima de un alma de 20 × 80 mm (altura total 100 mm). Halla la altura del centroide y el momento de inercia \(I_x\) respecto al eje centroidal horizontal.</p>
+        <div class="fig" data-lf="exT"></div>
+      </div>
+      <button class="reveal" type="button">Mostrar solución</button>
+      <div class="sol">
+        <div class="steps">
+          <div class="step"><div><b>Divide en piezas y mide desde la base</b><span>Pieza 1: el alma. Pieza 2: el patín.</span><div class="formula">\(A_1 = 20(80) = 1600\ \text{mm}^2 \qquad \bar y_1 = 40\ \text{mm}\)<br>\(A_2 = 100(20) = 2000\ \text{mm}^2 \qquad \bar y_2 = 80 + 10 = 90\ \text{mm}\)</div></div></div>
+          <div class="step"><div><b>Centroide de la T</b><div class="formula">\(\bar y = \dfrac{1600(40) + 2000(90)}{1600 + 2000} = \dfrac{244\,000}{3600} = 67.8\ \text{mm}\)</div><span>Queda más cerca del patín porque tiene más área.</span></div></div>
+          <div class="step"><div><b>Distancia de cada pieza al eje centroidal</b><div class="formula">\(d_1 = 67.8 - 40 = 27.8\ \text{mm}\qquad d_2 = 90 - 67.8 = 22.2\ \text{mm}\)</div></div></div>
+          <div class="step"><div><b>Steiner a cada pieza</b>
+            <div class="tbl mtable"><table>
+              <thead><tr><th>Pieza</th><th>\(\bar I = bh^3/12\)</th><th>\(A\,d^2\)</th><th>\(I = \bar I + A\,d^2\)</th></tr></thead>
+              <tbody>
+                <tr><td>Alma</td><td>\(\frac{20(80)^3}{12} = 853\,333\)</td><td>\(1600(27.8)^2 = 1\,234\,568\)</td><td>\(2\,087\,901\)</td></tr>
+                <tr><td>Patín</td><td>\(\frac{100(20)^3}{12} = 66\,667\)</td><td>\(2000(22.2)^2 = 987\,654\)</td><td>\(1\,054\,321\)</td></tr>
+              </tbody>
+            </table></div>
+            <span>El patín por sí solo aporta poco porque es delgado (\(20^3\)). Casi todo su aporte viene de estar lejos del eje.</span></div></div>
+          <div class="step"><div><b>Suma</b><div class="formula">\(I_x = 2\,087\,901 + 1\,054\,321 = 3\,142\,222\ \text{mm}^4\)</div></div></div>
+        </div>
+        <div class="answer"><b>\(\bar y = 67.8\ \text{mm}\) desde la base e \(I_x \approx 3.14\times 10^6\ \text{mm}^4\).</b> Su radio de giro es \(k = \sqrt{3\,142\,222/3600} \approx 29.5\ \text{mm}\).</div>
+      </div>
+    </article>
+    <article class="ex">
+      <span class="tag">Ejemplo 10 · Placa con un agujero</span>
+      <div class="ex-top">
+        <p class="q">Una placa de 120 × 80 mm tiene un agujero circular de radio 20 mm en su centro. Halla su momento de inercia \(I_x\) respecto a la base.</p>
+        <div class="fig" data-lf="exPlaca"></div>
+      </div>
+      <button class="reveal" type="button">Mostrar solución</button>
+      <div class="sol">
+        <div class="steps">
+          <div class="step"><div><b>Piezas</b><span>El rectángulo lleno (positivo) y el agujero (negativo). Los dos tienen su centroide a 40 mm de la base, así que \(d = 40\ \text{mm}\) para ambos.</span></div></div>
+          <div class="step"><div><b>Rectángulo lleno</b><div class="formula">\(\bar I = \dfrac{120(80)^3}{12} = 5\,120\,000\)<br>\(A\,d^2 = 9600(40)^2 = 15\,360\,000\)<br>\(I_{\text{lleno}} = 20\,480\,000\ \text{mm}^4\)</div><span>Comprobación: \(bh^3/3 = 120(80)^3/3 = 20\,480\,000\) ✓</span></div></div>
+          <div class="step"><div><b>Agujero</b><div class="formula">\(A_h = \pi(20)^2 = 1256.6\ \text{mm}^2\)<br>\(\bar I_h = \dfrac{\pi(20)^4}{4} = 125\,664\)<br>\(A_h\,d^2 = 1256.6(40)^2 = 2\,010\,619\)<br>\(I_h = 2\,136\,283\ \text{mm}^4\)</div></div></div>
+          <div class="step"><div><b>Resta</b><div class="formula">\(I_x = 20\,480\,000 - 2\,136\,283 = 18\,343\,717\ \text{mm}^4\)</div><span>Al agujero se le resta todo: su \(\bar I\) y su \(A\,d^2\).</span></div></div>
+        </div>
+        <div class="answer"><b>\(I_x \approx 18.34\times 10^6\ \text{mm}^4\)</b> respecto a la base.</div>
+      </div>
+    </article>
+    <div class="quiz"></div>
+  </section>
+
 </main>
 <footer class="site-footer">
   <span class="credit">Hecho por <strong>José Luciano Mejía Arias</strong> · v1.0.0</span>
@@ -478,7 +576,9 @@
     </a>
   </div>
 </footer>
-<script src="figs.js?v=20261108b"></script>
-<script src="lessons.js?v=20261108b"></script>
+<script src="figs.js?v=20261128e"></script>
+<script src="lessons.js?v=20261128e"></script>
+<script src="bank.js?v=20261128e"></script>
+<script src="assistant.js?v=20261128e"></script>
 </body>
 </html>

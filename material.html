@@ -8,8 +8,8 @@
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Material de Estática</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Formulario, videos recomendados y lista de chequeo para el examen de estática.">
-<link rel="stylesheet" href="styles.css?v=20261108b">
+<meta name="description" content="Formulario, videos recomendados y un método para revisar tus soluciones de estática.">
+<link rel="stylesheet" href="styles.css?v=20261128e">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
@@ -19,11 +19,11 @@
   <header class="page-hero glass">
     <span class="num">MATERIAL DE APOYO</span>
     <h1>Videos y fórmulas</h1>
-    <p class="lead">El formulario para repasar antes del examen, videos recomendados por tema y la lista de chequeo para el día de la prueba.</p>
-    <div class="cards3"><a class="go" href="#formulario"><b>Formulario</b><span>Todo en una página</span></a><a class="go" href="#videos"><b>Videos</b><span>15 videos por tema</span></a><a class="go" href="#examen"><b>Día del examen</b><span>Qué revisar</span></a></div>
+    <p class="lead">Todas las fórmulas en una página, videos recomendados por tema y una lista para revisar cada problema que resuelvas.</p>
+    <div class="cards3"><a class="go" href="#formulario"><b>Formulario</b><span>Todo en una página</span></a><a class="go" href="#videos"><b>Videos</b><span>14 videos por tema</span></a><a class="go" href="#revisar"><b>Revisa tu solución</b><span>Lista de chequeo</span></a></div>
   </header>
   <section class="mod glass" id="formulario">
-    <div><span class="num" style="font:600 13px var(--mono);color:var(--accent);letter-spacing:.06em">REPASO FINAL</span><h2>Formulario de una página</h2></div>
+    <div><span class="num" style="font:600 13px var(--mono);color:var(--accent);letter-spacing:.06em">RESUMEN</span><h2>Formulario de una página</h2></div>
     <div class="grid3">
       <div class="tile"><h4>Fuerzas</h4><div class="formula">\(F_x = F \cos  \theta\)<br>\(F_y = F \operatorname{sen}  \theta\)<br>\(R = \sqrt{\Sigma F_x^2 + \Sigma F_y^2}\)<br>\(\theta  = \tan^{-1}(\Sigma F_y/\Sigma F_x)\)</div></div>
       <div class="tile"><h4>Equilibrio</h4><div class="formula">\(\text{ Part}\mathrm{\acute{\imath}}\text{cula }:\)<br>\(\Sigma F_x = 0, \Sigma F_y = 0\)<br>\(\text{ Cuerpo r}\mathrm{\acute{\imath}}\text{gido }:\)<br>\(+ \Sigma M = 0\)</div></div>
@@ -31,6 +31,9 @@
       <div class="tile"><h4>Cargas distribuidas</h4><div class="formula">\(\text{ Uniforme }: \text{ wL en } L/2\)<br>\(\text{ Triangular }: ½\text{ wL }\)<br>\(a L/3 \text{ del lado alto }\)</div></div>
       <div class="tile"><h4>Fricción</h4><div class="formula">\(f \le  \mu_s\cdot N\)<br>\(f_{\text{m}\mathrm{\acute{a}}\text{x}} = \mu_s\cdot N\)<br>\(\tan  \theta _\text{ crit } = \mu_s\)</div></div>
       <div class="tile"><h4>Apoyos</h4><div class="formula">\(\text{ Rodillo }: 1\)<br>\(\text{ Pasador }: 2\)<br>\(\text{ Empotrado }: 3\)<br>\(\text{ Cable }: 1 (T)\)</div></div>
+      <div class="tile"><h4>Momento de inercia</h4><div class="formula">Rectángulo: \(\bar I = bh^3/12\)<br>Desde la base: \(I = bh^3/3\)<br>Triángulo: \(\bar I = bh^3/36\)<br>Círculo: \(\bar I = \pi r^4/4\)</div></div>
+      <div class="tile"><h4>Steiner y centroide</h4><div class="formula">\(I = \bar I + A\,d^2\)<br>\(\bar y = \Sigma A_i \bar y_i / \Sigma A_i\)<br>Hueco: \(-(\bar I_h + A_h d^2)\)</div></div>
+      <div class="tile"><h4>Radio de giro y polar</h4><div class="formula">\(k = \sqrt{I/A}\)<br>\(J_O = I_x + I_y\)<br>Unidades: \(\text{mm}^4\)</div></div>
     </div>
   </section>
   <section class="mod glass" id="videos">
@@ -38,41 +41,41 @@
     <p style="color:var(--muted);max-width:66ch">Organizados en el mismo orden que la guía. Míralos a 1.25× o 1.5× y pausa antes de cada solución para intentarla tú.</p>
 
     <div class="vgroup"><h3>Componentes y resultante</h3><div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=OXDrRFg9Z4I" target="_blank" rel="noopener"><span class="t">Curso · Clase 7</span><h4>Suma de fuerzas por componentes rectangulares</h4><p>Parte de un curso de estática completo, muy ordenado.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=sNViXvtFGII" target="_blank" rel="noopener"><span class="t">Fundamentos</span><h4>Descomposición de una fuerza en sus componentes rectangulares</h4><p>Desde cero, ideal si nunca has descompuesto vectores.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=ObUnOINK6CI" target="_blank" rel="noopener"><span class="t">Ejercicio</span><h4>Cómo calcular la fuerza resultante con componentes</h4><p>Igual al ejemplo 1 de esta guía.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=OXDrRFg9Z4I" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/OXDrRFg9Z4I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Curso · Clase 7</span><h4>Suma de fuerzas por componentes rectangulares</h4><p>Parte de un curso de estática completo, muy ordenado.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=sNViXvtFGII" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/sNViXvtFGII/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Fundamentos</span><h4>Descomposición de una fuerza en sus componentes rectangulares</h4><p>Desde cero, ideal si nunca has descompuesto vectores.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=ObUnOINK6CI" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/ObUnOINK6CI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Ejercicio</span><h4>Cómo calcular la fuerza resultante con componentes</h4><p>Igual al ejemplo 1 de esta guía.</p></a>
     </div></div>
 
     <div class="vgroup"><h3>Equilibrio de partícula y DCL</h3><div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=PYgOu2j33as" target="_blank" rel="noopener"><span class="t">Curso · Clase 9</span><h4>Equilibrio de una partícula</h4><p>Continúa el mismo curso: cables, nudos y tensiones.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=aMDm5Hmr2Og" target="_blank" rel="noopener"><span class="t">Ejemplos</span><h4>Diagrama de cuerpo libre y equilibrio de fuerzas</h4><p>Varios DCL resueltos uno tras otro.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=-g60udVKa6E" target="_blank" rel="noopener"><span class="t">Cuerpo rígido</span><h4>Equilibrio de cuerpos rígidos, DCL y reacciones en soportes</h4><p>Cómo reemplazar cada apoyo por sus reacciones.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=PYgOu2j33as" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/PYgOu2j33as/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Curso · Clase 9</span><h4>Equilibrio de una partícula</h4><p>Continúa el mismo curso: cables, nudos y tensiones.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=aMDm5Hmr2Og" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/aMDm5Hmr2Og/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Ejemplos</span><h4>Diagrama de cuerpo libre y equilibrio de fuerzas</h4><p>Varios DCL resueltos uno tras otro.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=-g60udVKa6E" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/-g60udVKa6E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Cuerpo rígido</span><h4>Equilibrio de cuerpos rígidos, DCL y reacciones en soportes</h4><p>Cómo reemplazar cada apoyo por sus reacciones.</p></a>
     </div></div>
 
     <div class="vgroup"><h3>Momento de una fuerza</h3><div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=yo1BlPgmK8I" target="_blank" rel="noopener"><span class="t">Teoría</span><h4>Torque o momento de una fuerza: explicación</h4><p>El concepto antes de los ejercicios.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=UO0oCC3drDg" target="_blank" rel="noopener"><span class="t">Ejercicios</span><h4>Cálculo de momentos. Estática para ingeniería</h4><p>Momentos en 2D con componentes y Varignon.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=L0gO9nsKGqs" target="_blank" rel="noopener"><span class="t">Beer · 3-1</span><h4>Aplicación a momentos 2D, ejercicio del libro de Beer</h4><p>Útil si tu curso usa Beer &amp; Johnston.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=yo1BlPgmK8I" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/yo1BlPgmK8I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Teoría</span><h4>Torque o momento de una fuerza: explicación</h4><p>El concepto antes de los ejercicios.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=UO0oCC3drDg" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/UO0oCC3drDg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Ejercicios</span><h4>Cálculo de momentos. Estática para ingeniería</h4><p>Momentos en 2D con componentes y Varignon.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=L0gO9nsKGqs" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/L0gO9nsKGqs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Beer · 3-1</span><h4>Aplicación a momentos 2D, ejercicio del libro de Beer</h4><p>Útil si tu curso usa Beer &amp; Johnston.</p></a>
     </div></div>
 
     <div class="vgroup"><h3>Reacciones en vigas y cargas distribuidas</h3><div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=liuyKEAqP_k" target="_blank" rel="noopener"><span class="t">Básico</span><h4>Calcular las reacciones en una viga simplemente apoyada</h4><p>El caso del ejemplo 4.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=WUjSL7JTZ2w" target="_blank" rel="noopener"><span class="t">Teoría</span><h4>Cargas distribuidas en vigas: resultante y ubicación</h4><p>Rectangulares, triangulares y trapezoidales.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=ngSJd-aT4cg" target="_blank" rel="noopener"><span class="t">Ejercicio</span><h4>Viga con carga distribuida y puntual: reacciones</h4><p>Combina ambas cargas, típico de examen.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=liuyKEAqP_k" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/liuyKEAqP_k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Básico</span><h4>Calcular las reacciones en una viga simplemente apoyada</h4><p>El caso del ejemplo 4.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=WUjSL7JTZ2w" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/WUjSL7JTZ2w/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Teoría</span><h4>Cargas distribuidas en vigas: resultante y ubicación</h4><p>Rectangulares, triangulares y trapezoidales.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=ngSJd-aT4cg" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/ngSJd-aT4cg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Ejercicio</span><h4>Viga con carga distribuida y puntual: reacciones</h4><p>Combina ambas cargas en un mismo problema.</p></a>
     </div></div>
 
     <div class="vgroup"><h3>Fricción y plano inclinado</h3><div class="vids">
-      <a class="vid" href="https://www.youtube.com/watch?v=WY1rjM5Wtz0" target="_blank" rel="noopener"><span class="t">Ejercicio</span><h4>Ejercicio de fricción en plano inclinado</h4><p>Ejes rotados, normal y fricción máxima.</p></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=P4eeBsel0Tw" target="_blank" rel="noopener"><span class="t">Estática</span><h4>Sistema en equilibrio en plano inclinado sin rozamiento</h4><p>Para dominar las componentes del peso primero.</p></a>
-      <a class="vid" href="https://www.youtube.com/playlist?list=PLfm_CVo75zLYZ0lcvXsvqufIZvkmEIDFb" target="_blank" rel="noopener"><span class="t">Lista · Hibbeler</span><h4>Cap. 3: Equilibrio de una partícula (Hibbeler 14)</h4><p>Lista de ejercicios del libro, para practicar más.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=WY1rjM5Wtz0" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/WY1rjM5Wtz0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Ejercicio</span><h4>Ejercicio de fricción en plano inclinado</h4><p>Ejes rotados, normal y fricción máxima.</p></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=P4eeBsel0Tw" target="_blank" rel="noopener"><span class="vid-thumb"><img src="https://i.ytimg.com/vi/P4eeBsel0Tw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="t">Estática</span><h4>Sistema en equilibrio en plano inclinado sin rozamiento</h4><p>Para dominar las componentes del peso primero.</p></a>
+      <a class="vid" href="https://www.youtube.com/playlist?list=PLfm_CVo75zLYZ0lcvXsvqufIZvkmEIDFb" target="_blank" rel="noopener"><span class="vid-thumb vid-list" aria-hidden="true"></span><span class="t">Lista · Hibbeler</span><h4>Cap. 3: Equilibrio de una partícula (Hibbeler 14)</h4><p>Lista de ejercicios del libro, para practicar más.</p></a>
     </div></div>
   </section>
-  <section class="mod glass" id="examen">
-    <div><span class="num" style="font:600 13px var(--mono);color:var(--accent);letter-spacing:.06em">EL DÍA DEL EXAMEN</span><h2>Lista de chequeo</h2></div>
+  <section class="mod glass" id="revisar">
+    <div><span class="num" style="font:600 13px var(--mono);color:var(--accent);letter-spacing:.06em">AL RESOLVER</span><h2>Lista de chequeo</h2></div>
     <div class="grid2">
       <div class="tile"><h4>En cada problema</h4>
         <ul class="clean">
-          <li>Dibuja el DCL aunque no lo pidan. Suele dar puntos.</li>
+          <li>Dibuja siempre el DCL, aunque el problema no lo pida.</li>
           <li>Escribe la convención de signos (↺+) al inicio.</li>
           <li>Convierte kg a N y todo a las mismas unidades.</li>
           <li>Toma momentos donde haya más incógnitas.</li>
@@ -87,6 +90,7 @@
           <li>Un momento en un pasador o rodillo.</li>
           <li>Más de 3 incógnitas en un cuerpo 2D.</li>
           <li>La calculadora en radianes en vez de grados.</li>
+          <li>Un momento de inercia negativo, o uno centroidal mayor que el de otro eje paralelo.</li>
         </ul>
       </div>
     </div>
@@ -109,6 +113,8 @@
     </a>
   </div>
 </footer>
+<script src="bank.js?v=20261128e"></script>
+<script src="assistant.js?v=20261128e"></script>
 
 </body>
 </html>

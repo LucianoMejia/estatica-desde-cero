@@ -1,10 +1,11 @@
 const FIG = (() => {
   const R = v => Math.round(v * 10) / 10;
   const svg = (inner, h = 210, w = 340) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
-  const T = (x, y, s, c = '') => `<text class="lab ${c}" x="${R(x)}" y="${R(y)}">${s}</text>`;
+  const sub = s => String(s).replace(/_([A-Za-z0-9]+)/g, '<tspan baseline-shift="sub" font-size="10">$1</tspan>');
+  const T = (x, y, s, c = '') => `<text class="lab ${c}" x="${R(x)}" y="${R(y)}">${sub(s)}</text>`;
   const line = (x1, y1, x2, y2, c = 'ink', extra = '') => `<line class="${c}" x1="${R(x1)}" y1="${R(y1)}" x2="${R(x2)}" y2="${R(y2)}" ${extra}/>`;
   function arr(x1, y1, x2, y2, c = 'f', lab = '', at = 'head', off = [0, 0]) {
-    const a = Math.atan2(y2 - y1, x2 - x1), h = 10, w = 4.5;
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 11, w = 5;
     const bx = x2 - h * Math.cos(a), by = y2 - h * Math.sin(a), px = -Math.sin(a) * w, py = Math.cos(a) * w;
     let s = line(x1, y1, bx, by, c) + `<polygon class="${c}f" points="${R(x2)},${R(y2)} ${R(bx + px)},${R(by + py)} ${R(bx - px)},${R(by - py)}"/>`;
     if (lab) {
@@ -37,7 +38,8 @@ const FIG = (() => {
     if (lab) s += T(x, y - r - 12, lab, c + 'l');
     return s;
   }
-  const dim = (x1, x2, y, lab) => line(x1, y, x2, y, 'dimL') + line(x1, y - 5, x1, y + 5, 'dimL') + line(x2, y - 5, x2, y + 5, 'dimL') + T((x1 + x2) / 2, y + 12, lab, 'dl');
+  const dimHead = (x, y, dir) => `<polygon class="dmnf" points="${R(x)},${R(y)} ${R(x - 7 * dir)},${R(y - 3)} ${R(x - 7 * dir)},${R(y + 3)}"/>`;
+  const dim = (x1, x2, y, lab) => line(x1 + 2, y, x2 - 2, y, 'dmn') + dimHead(x1, y, -1) + dimHead(x2, y, 1) + line(x1, y - 6, x1, y + 6, 'dmn') + line(x2, y - 6, x2, y + 6, 'dmn') + T((x1 + x2) / 2, y + 14, lab, 'dl');
   const box = (x, y, w, h, lab) => `<rect class="body" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>` + (lab ? T(x + w / 2, y + h / 2, lab) : '');
 
   /* ---------- Vigas y barras ---------- */
@@ -115,14 +117,15 @@ const FIG = (() => {
         if (n) s += T(xx + (p.t === 'fixed' ? 14 : 0), y + (p.t === 'fixed' ? 22 : 40), n);
       } else {
         const side = xx < (x0 + x1) / 2 ? -1 : 1;
+        const ro = [side * 15, -25];
         if (p.t === 'pin' || p.t === 'wallpin') {
-          s += pol(xx, y + 6, 90, 40, 'r', n + 'y', true);
+          s += pol(xx, y + 6, 90, 40, 'r', n + 'y', true, ro);
           s += side < 0 ? pol(xx - 6, y, 0, 34, 'r', n + 'x', true) : pol(xx + 6, y, 180, 34, 'r', n + 'x', true);
         }
-        if (p.t === 'roller' || p.t === 'pivot' || p.t === 'spring') s += pol(xx, y + 6, 90, 40, 'r', p.rn || (n + 'y'), true);
+        if (p.t === 'roller' || p.t === 'pivot' || p.t === 'spring') s += pol(xx, y + 6, 90, 40, 'r', p.rn || (n + 'y'), true, ro);
         if (p.t === 'rollerInc') s += pol(xx, y + 6, p.ra, 44, 'r', p.rn || n, true);
         if (p.t === 'fixed') {
-          s += pol(xx, y + 6, 90, 40, 'r', n + 'y', true, [10, 0]);
+          s += pol(xx, y + 6, 90, 40, 'r', n + 'y', true, [15, -25]);
           s += pol(xx - 6, y, 0, 34, 'r', n + 'x', true);
           s += couple(xx, y, 'ccw', 'r', 'M' + n, 22);
         }
@@ -228,13 +231,13 @@ const FIG = (() => {
       else { s += line(x0 + w, cy, x0 + w + Math.cos(c.a * Math.PI / 180) * 30, cy - Math.sin(c.a * Math.PI / 180) * 30, 'ink'); s += pol(x0 + w + Math.cos(c.a * Math.PI / 180) * 30, cy - Math.sin(c.a * Math.PI / 180) * 30, c.a, 50, 'f', c.Pl); if (c.a) s += T(x0 + w + 64, cy + 4, c.a + '°', 'dl'); }
     } else {
       s += box(x0, yb - h, w, h, '');
-      s += pol(cx, cy, -90, 70, 'f', 'W', false, [12, 0]);
-      s += pol(cx - 22, yb, 90, 44, 'r', 'N', true);
+      s += pol(cx + 12, cy, -90, 64, 'f', 'W', false, [14, -14]);
+      s += pol(cx - 14, yb, 90, 46, 'r', 'N', true, [-14, -26]);
       s += pol(x0 + 4, yb, 180, 46, 'r', 'f');
       if (c.push) s += pol(x0, cy, c.a || 0, 56, 'f', 'P', true);
       else s += pol(x0 + w, cy, c.a, 60, 'f', 'P');
     }
-    return svg(s, 210);
+    return svg(s, d ? 236 : 210);
   }
 
   /* ---------- Armadura triangular ---------- */
@@ -322,7 +325,7 @@ const FIG = (() => {
         s += T(fx - 26, fy - 12, c.a + '°', 'dl') + T((fx + tx) / 2 - 40, (fy + ty) / 2, c.L + ' m', 'dl') + T(fx, fy + 14, 'A', '') + T(tx - 12, ty, 'B');
       } else {
         s += line(fx, fy, tx, ty, 'ink', 'stroke-width="6" stroke-linecap="round"');
-        s += pol(gx, gy, -90, 44, 'f', c.W, false, [30, 4]) + pol(px, py, -90, 50, 'f', c.pl, false, [-32, 4]);
+        s += pol(gx, gy, -90, 44, 'f', c.W, true, [20, 12]) + pol(px, py, -90, 44, 'f', c.pl, true, [-24, 12]);
         s += pol(tx, ty, 180, 56, 'r', 'N_B') + pol(fx, fy, 90, 46, 'r', 'N_A', true) + pol(fx, fy, 0, 50, 'r', 'f', true);
         s += line(fx, fy, fx + 90, fy, 'dimL') + T(fx + 30, fy - 10, c.a + '°', 'dl');
       }
@@ -374,7 +377,7 @@ const FIG = (() => {
       } else {
         const [bx, by] = P('B'), [fx, fy] = P('F'), [ax, ay] = P('A');
         s += pol(bx, by + 4, -90, 34, 'f', c.Pl, true);
-        s += pol(fx, fy, 0, 54, 'r', 'F_FG') + pol(bx, by, 0, 54, 'r', 'F_BC', false, [0, 12]) + pol(fx, fy, -45, 60, 'r', 'F_FC', false, [18, 0]);
+        s += pol(fx, fy, 0, 54, 'r', 'F_FG') + pol(bx, by, 0, 48, 'r', 'F_BC', false, [0, -12]) + pol(fx, fy, -45, 46, 'r', 'F_FC', false, [16, -10]);
         s += pol(ax, ay + 4, 90, 30, 'r', 'Ay = 15 kN', true, [34, -10]);
         s += `<circle class="body" cx="${x0 + 6 * sx}" cy="${yb}" r="3"/>` + T(x0 + 6 * sx + 12, yb + 12, 'C', 'dl');
         s += T(260, 40, 'Corte por FG, FC y BC', 'dl') + T(260, 58, 'Lado izquierdo', 'dl');
@@ -387,11 +390,11 @@ const FIG = (() => {
         s += hatchG(40, 300, 170) + box(110, 120, 120, 50, 'B 20 kg') + box(130, 85, 70, 35, 'A 10 kg');
         s += wallL(60, 60, 130) + line(60, 102, 130, 102, 'ink', 'stroke-width="1.6"') + pol(230, 145, 0, 50, 'f', 'P = ?') + T(270, 186, 'μs = 0.3 en ambas', 'dl');
       } else {
-        s += box(40, 70, 70, 35, 'A') + pol(40, 87, 180, 30, 'r', 'T') + pol(75, 70, -90, 0.1, 'f', '') + pol(75, 87, -90, 50, 'f', 'W_A', false, [18, 0]).replace('', '') + pol(60, 105, 90, 30, 'r', 'N_A', true, [-18, 0]) + pol(110, 105, 0, 40, 'r', 'f_A', false, [0, 10]);
-        s += line(165, 20, 165, 200, 'dimL');
-        s += box(190, 100, 110, 45, 'B') + pol(300, 122, 0, 34, 'f', 'P') + pol(245, 100, -90, 40, 'r', 'N_A', true, [22, 0]) + pol(200, 100, 180, 34, 'r', 'f_A', false, [0, -10]) + pol(205, 145, 180, 40, 'r', 'f_B', false, [0, 10]) + pol(270, 145, 90, 32, 'r', 'N_B', true, [20, 0]) + pol(245, 122, -90, 70, 'f', 'W_B', false, [-20, 0]);
+        s += box(35, 60, 80, 36, 'A') + pol(35, 78, 180, 30, 'r', 'T') + pol(90, 78, -90, 56, 'f', 'W_A', false, [16, -16]) + pol(58, 96, 90, 40, 'r', 'N_A', true, [-18, -22]) + pol(95, 102, 0, 34, 'r', 'f_A', false, [4, 12]);
+        s += line(162, 20, 162, 200, 'dimL');
+        s += box(205, 95, 110, 45, 'B') + pol(315, 117, 0, 28, 'f', 'P') + pol(290, 95, -90, 38, 'r', 'N_A', true) + pol(262, 89, 180, 34, 'r', 'f_A', false, [-4, -10]) + pol(205, 146, 180, 20, 'r', 'f_B', false, [0, 14]) + pol(288, 140, 90, 36, 'r', 'N_B', true, [18, -20]) + pol(250, 117, -90, 62, 'f', 'W_B', false, [-20, -14]);
       }
-      return svg(s, 210);
+      return svg(s, 210, mode === 'd' ? 360 : 340);
     },
     tip(mode) {
       const x0 = 140, w = 50, h = 100, yb = 175;
@@ -400,11 +403,11 @@ const FIG = (() => {
         s += hatchG(40, 300, yb) + box(x0, yb - h, w, h, '50 kg') + pol(x0, yb - 75, 0, 56, 'f', 'P', true);
         s += line(x0 + w + 16, yb, x0 + w + 16, yb - h, 'dimL') + T(x0 + w + 30, yb - h / 2, '2 m', 'dl') + dim(x0, x0 + w, yb + 22, '1 m') + line(x0 - 70, yb, x0 - 70, yb - 75, 'dimL') + T(x0 - 84, yb - 40, '1.5 m', 'dl') + T(270, 40, 'μs = 0.4', 'dl');
       } else {
-        s += box(x0, yb - h, w, h, '') + pol(x0, yb - 75, 0, 56, 'f', 'P', true) + pol(x0 + w / 2, yb - h / 2, -90, 60, 'f', 'W', false, [14, 0]);
-        s += pol(x0 + w, yb, 90, 44, 'r', 'N', true, [16, 0]) + pol(x0 + w, yb + 4, 180, 44, 'r', 'f', false, [0, 10]);
-        s += `<circle class="inkf" cx="${x0 + w}" cy="${yb}" r="4"/>` + T(x0 + w + 16, yb + 10, 'O', 'dl') + T(250, 30, 'N y f en la esquina O', 'dl');
+        s += box(x0, yb - h, w, h, '') + pol(x0, yb - 75, 0, 56, 'f', 'P', true) + pol(x0 + w / 2, yb - h / 2, -90, 40, 'f', 'W', false, [14, -10]);
+        s += pol(x0 + w + 6, yb, 90, 40, 'r', 'N', true, [16, -20]) + pol(x0 + w - 2, yb + 7, 180, 44, 'r', 'f', false, [-2, 12]);
+        s += `<circle class="inkf" cx="${x0 + w}" cy="${yb}" r="4"/>` + T(x0 + w + 16, yb + 12, 'O', 'dl') + T(250, 30, 'N y f en la esquina O', 'dl');
       }
-      return svg(s, 210);
+      return svg(s, 228);
     },
     pulleyIncl(mode) { return incl({ th: 30, m: '30 kg', pul: true }, mode); },
     pole(mode) {
@@ -470,6 +473,145 @@ const FIG = (() => {
     }
   };
 
+  /* ===== Kit de secciones (estilo plano técnico) para momento de inercia ===== */
+  const S = (() => {
+    const TLs = (x, y, s, c = '') => T(x, y, s, c).replace('<text ', '<text style="text-anchor:start" ');
+    const TRs = (x, y, s, c = '') => T(x, y, s, c).replace('<text ', '<text style="text-anchor:end" ');
+    const LC = { dmn: 'dl', dd: 'fl', da: 'al' };
+    const ah = (x, y, ang, c) => {
+      const a = ang * Math.PI / 180, L = 7, W = 3;
+      const bx = x - L * Math.cos(a), by = y - L * Math.sin(a), px = -Math.sin(a) * W, py = Math.cos(a) * W;
+      return `<polygon class="${c}f" points="${R(x)},${R(y)} ${R(bx + px)},${R(by + py)} ${R(bx - px)},${R(by - py)}"/>`;
+    };
+    const rect = (x, y, w, h, k = 'A') => `<rect class="sec${k}" x="${R(x)}" y="${R(y)}" width="${R(w)}" height="${R(h)}"/>`;
+    const poly = (pts, k = 'A') => `<polygon class="sec${k}" points="${pts}"/>`;
+    const path = (d, k = 'A') => `<path class="sec${k}" d="${d}"/>`;
+    const circ = (cx, cy, r, k = 'A') => `<circle class="sec${k}" cx="${R(cx)}" cy="${R(cy)}" r="${R(r)}"/>`;
+    const cmark = (cx, cy, r) => line(cx - r - 7, cy, cx + r + 7, cy, 'cmk') + line(cx, cy - r - 7, cx, cy + r + 7, 'cmk');
+    const hole = (cx, cy, r) => `<circle class="hole2" cx="${R(cx)}" cy="${R(cy)}" r="${R(r)}"/>` + cmark(cx, cy, r);
+    const cg = (x, y, r = 6) => `<g class="cg"><circle cx="${R(x)}" cy="${R(y)}" r="${r}"/><path d="M${R(x)} ${R(y)}L${R(x)} ${R(y - r)}A${r} ${r} 0 0 1 ${R(x + r)} ${R(y)}Z"/><path d="M${R(x)} ${R(y)}L${R(x)} ${R(y + r)}A${r} ${r} 0 0 1 ${R(x - r)} ${R(y)}Z"/></g>`;
+    const dot = (x, y) => `<circle class="inkf" cx="${R(x)}" cy="${R(y)}" r="2.8"/>`;
+    const chain = (x1, y, x2, lab = '', at = 'end') => line(x1, y, x2, y, 'chain') + (lab ? (at === 'end' ? TLs(x2 + 5, y + 4, lab, 'al') : TLs(x1, y - 6, lab, 'al')) : '');
+    const axis = (x1, y, x2, lab = '') => line(x1, y, x2 - 6, y, 'axl') + ah(x2, y, 0, 'axl') + (lab ? TLs(x2 + 5, y + 4, lab, '') : '');
+    const base = (x1, y, x2, lab = '') => line(x1, y, x2, y, 'axl') + (lab ? TLs(x2 + 5, y + 4, lab, 'dl') : '');
+    function dimH(x1, x2, y, lab, o = {}) {
+      const c = o.c || 'dmn';
+      let s = '';
+      if (o.ext !== undefined) { const sg = y > o.ext ? 1 : -1; s += line(x1, o.ext + 3 * sg, x1, y + 5 * sg, 'dmn') + line(x2, o.ext + 3 * sg, x2, y + 5 * sg, 'dmn'); }
+      s += line(x1 + 2, y, x2 - 2, y, c) + ah(x1, y, 180, c) + ah(x2, y, 0, c);
+      return s + T((x1 + x2) / 2, o.below ? y + 15 : y - 6, lab, o.lc || LC[c]);
+    }
+    function dimV(x, y1, y2, lab, o = {}) {
+      const c = o.c || 'dmn', side = o.side || 'r';
+      let s = '';
+      if (o.ext !== undefined) { const sg = x > o.ext ? 1 : -1; s += line(o.ext + 3 * sg, y1, x + 5 * sg, y1, 'dmn') + line(o.ext + 3 * sg, y2, x + 5 * sg, y2, 'dmn'); }
+      if (o.ext1 !== undefined) { const sg = x > o.ext1 ? 1 : -1; s += line(o.ext1 + 3 * sg, y1, x + 5 * sg, y1, 'dmn'); }
+      if (o.ext2 !== undefined) { const sg = x > o.ext2 ? 1 : -1; s += line(o.ext2 + 3 * sg, y2, x + 5 * sg, y2, 'dmn'); }
+      const top = Math.min(y1, y2), bot = Math.max(y1, y2);
+      s += line(x, top + 2, x, bot - 2, c) + ah(x, top, -90, c) + ah(x, bot, 90, c);
+      const ym = (top + bot) / 2 + 4;
+      return s + (side === 'r' ? TLs(x + 6, ym, lab, o.lc || LC[c]) : TRs(x - 6, ym, lab, o.lc || LC[c]));
+    }
+    return { TLs, TRs, ah, rect, poly, path, circ, hole, cmark, cg, dot, chain, axis, base, dimH, dimV };
+  })();
+  if (typeof document !== 'undefined' && !document.getElementById('ine-defs')) {
+    const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    d.id = 'ine-defs'; d.setAttribute('width', '0'); d.setAttribute('height', '0'); d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = '<defs><pattern id="ine-hA" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><line class="hp" x1="0" y1="0" x2="0" y2="7"/></pattern><pattern id="ine-hB" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)"><line class="hp" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>';
+    (document.body || document.documentElement).prepend(d);
+  }
+  /* figuras de los ejercicios de momento de inercia: f = enunciado, d = piezas y ejes */
+  const INE = (() => {
+    const { TLs, TRs, rect, poly, path, circ, hole, cmark, cg, dot, chain, axis, base, dimH, dimV } = S;
+    const tri = poly('80,170 260,170 170,50');
+    const ib = rect(120, 20, 100, 20) + rect(160, 40, 20, 120) + rect(120, 160, 100, 20);
+    return {
+      rect: {
+        f: () => svg(rect(120, 25, 100, 150) + dimH(120, 220, 198, '80 mm', { ext: 175 }) + dimV(244, 25, 175, '120 mm', { ext: 220 }), 210),
+        d: () => svg(rect(120, 25, 100, 150) + chain(80, 100, 252, 'centroidal') + cg(170, 100) + base(80, 175, 252, 'base') + dimV(100, 100, 175, 'h/2 = 60', { c: 'dd', side: 'l' }), 195)
+      },
+      tri: {
+        f: () => svg(tri + dimH(80, 260, 192, '90 mm', { ext: 170 }) + dimV(286, 50, 170, '60 mm', { ext1: 170, ext2: 260 }), 205),
+        d: () => svg(tri + chain(60, 130, 290) + cg(170, 130) + base(60, 170, 290) + dimV(282, 130, 170, '20', { c: 'dd', ext1: 228 }) + T(170, 196, 'centroide a h/3 = 20 mm de la base', 'dl'), 205)
+      },
+      circ: {
+        f: () => svg(circ(170, 92, 60) + cmark(170, 92, 60) + line(170, 92, 212.4, 49.6, 'ink', 'stroke-width="1.4"') + TLs(216, 46, 'r = 30 mm', '') + base(50, 152, 290) + T(170, 176, 'recta tangente', 'dl'), 188),
+        d: () => svg(circ(170, 92, 60) + cmark(170, 92, 60) + chain(50, 92, 290) + cg(170, 92) + base(50, 152, 290) + dimV(262, 92, 152, 'd = 30', { c: 'dd' }), 170)
+      },
+      ibeam: {
+        f: () => svg(ib + dimH(120, 220, 200, '100 mm', { ext: 180 }) + dimV(246, 20, 180, '160 mm', { ext: 220 }) + dimV(100, 20, 40, '20', { side: 'l', ext: 120 }) + TRs(154, 104, 'alma 20', 'dl'), 212),
+        d: () => svg(ib + chain(70, 100, 232, 'centroidal') + cg(170, 100) + dot(170, 30) + dot(170, 170) + dimV(96, 30, 100, '70', { c: 'dd', side: 'l', ext1: 167 }) + dimV(96, 100, 170, '70', { c: 'dd', side: 'l', ext2: 167 }), 195)
+      },
+      ele: {
+        f: () => svg(poly('110,25 140,25 140,145 230,145 230,175 110,175') + dimV(90, 25, 175, '100', { side: 'l', ext: 110 }) + dimH(110, 140, 12, '20', { ext: 25 }) + dimH(140, 230, 198, '60', { ext: 175 }) + dimV(250, 145, 175, '20', { ext: 230 }), 210),
+        d: () => svg(rect(110, 25, 30, 150) + rect(140, 145, 90, 30, 'B') + dot(125, 100) + dot(185, 160) + TLs(147, 96, '1', '') + T(185, 137, '2', '') + chain(70, 122.5, 268) + cg(147.5, 122.5) + base(70, 175, 268) + dimV(255, 122.5, 175, 'ȳ = 35', { c: 'da' }), 195)
+      },
+      semicut: (() => {
+        const pl = path('M80,160 L80,40 L125,40 A45,45 0 0 0 215,40 L260,40 L260,160 Z');
+        return {
+          f: () => svg(pl + axis(55, 160, 298, 'x') + dimH(80, 260, 182, '120', { ext: 160, below: true }) + dimV(62, 40, 160, '80', { side: 'l', ext: 80 }) + line(170, 40, 201.8, 71.8, 'ink', 'stroke-width="1.4"') + TLs(206, 82, 'r = 30', '') + `<circle class="inkf" cx="170" cy="40" r="2.5"/>`, 215),
+          d: () => svg(pl + base(55, 160, 290) + chain(110, 59.1, 232) + cg(170, 59.1) + line(235, 59.1, 286, 59.1, 'dmn') + dimV(280, 59.1, 160, 'd = 67.3', { c: 'dd', ext2: 260 }) + T(170, 198, '4r/3π = 12.7 mm bajo el borde', 'dl'), 210)
+        };
+      })(),
+      rectIy: {
+        f: () => svg(rect(120, 25, 100, 150) + dimH(120, 220, 198, '80 mm', { ext: 175 }) + dimV(244, 25, 175, '120 mm', { ext: 220 }), 210),
+        d: () => svg(rect(120, 25, 100, 150) + chain(80, 100, 252, "x'") + line(170, 8, 170, 192, 'chain') + TLs(176, 12, "y'", 'al') + cg(170, 100) + T(170, 208, 'para Iy la medida al cubo es la base', 'dl'), 215)
+      },
+      channel: (() => {
+        const out = poly('130,25 210,25 210,41 146,41 146,169 210,169 210,185 130,185');
+        const pcs = rect(130, 25, 16, 160) + rect(146, 25, 64, 16, 'B') + rect(146, 169, 64, 16, 'B');
+        return {
+          f: () => svg(out + dimV(108, 25, 185, '200', { side: 'l', ext: 130 }) + dimH(130, 210, 10, '100', { ext: 25 }) + dimV(232, 25, 41, '20', { ext: 210 }) + dimH(130, 146, 204, '20', { ext: 185, below: true }), 222),
+          d: () => svg(pcs + chain(96, 105, 236, 'x') + line(155.8, 6, 155.8, 200, 'chain') + TLs(160, 10, 'y', 'al') + cg(155.8, 105) + dot(138, 140) + dot(178, 33) + dot(178, 177) + dimH(130, 155.8, 214, 'x̄ = 32.2', { c: 'da', ext: 185, below: true }), 232)
+        };
+      })(),
+      tube: {
+        f: () => svg(circ(170, 95, 60) + hole(170, 95, 48) + dimH(110, 230, 178, 'D = 100 mm', { ext: 95, below: true }) + dimH(122, 218, 112, 'd = 80', {}), 205),
+        d: () => svg(circ(170, 95, 60) + hole(170, 95, 48) + chain(90, 95, 252, 'x') + cg(170, 95) + T(170, 182, 'k = √(I/A)', 'al'), 195)
+      },
+      twoholes: (() => {
+        const pl = rect(50, 30, 240, 144) + hole(110, 102, 24) + hole(230, 102, 24);
+        return {
+          f: () => svg(pl + dimH(50, 290, 194, '200', { ext: 174, below: true }) + dimV(32, 30, 174, '120', { side: 'l', ext: 50 }) + dimH(50, 110, 14, '50', { ext: 30 }) + dimH(230, 290, 14, '50', { ext: 30 }) + line(110, 102, 127, 85, 'ink', 'stroke-width="1.4"') + TLs(131, 82, 'r = 20', ''), 222),
+          d: () => svg(pl + chain(28, 102, 306, 'x') + line(170, 18, 170, 190, 'chain') + TLs(175, 22, 'y', 'al') + cg(170, 102) + dimH(110, 170, 196, '50', { c: 'dd', ext: 126, below: true }) + dimH(170, 230, 196, '50', { c: 'dd', ext: 126, below: true }), 222)
+        };
+      })(),
+      triApex: (() => {
+        const tr = poly('170,30 125,165 215,165');
+        return {
+          f: () => svg(tr + axis(70, 30, 280, 'x') + dimH(125, 215, 186, '60', { ext: 165, below: true }) + dimV(246, 30, 165, '90', { ext2: 215 }), 212),
+          d: () => svg(tr + axis(70, 30, 280, 'x') + chain(80, 120, 262) + cg(170, 120) + dimV(100, 30, 120, 'd = 60', { c: 'dd', side: 'l', ext2: 140 }) + T(170, 196, 'centroide a 2h/3 del vértice', 'dl'), 210)
+        };
+      })(),
+      house: (() => {
+        const out = poly('90,188 90,92 170,20 250,92 250,188');
+        return {
+          f: () => svg(out + dimH(90, 250, 206, '100', { ext: 188, below: true }) + dimV(272, 92, 188, '60', { ext: 250 }) + dimV(272, 20, 92, '45', { ext1: 170 }), 230),
+          d: () => svg(rect(90, 92, 160, 96) + poly('90,92 250,92 170,20', 'B') + dot(170, 140) + dot(170, 68) + chain(56, 120.4, 284) + cg(170, 120.4) + base(56, 188, 284) + dimV(70, 120.4, 188, 'ȳ = 42.3', { c: 'da', side: 'l' }), 205)
+        };
+      })(),
+      inverse: {
+        f: () => svg(rect(130, 40, 80, 114) + chain(100, 97, 222, 'x') + cg(170, 97) + dimH(130, 210, 176, '50 mm', { ext: 154, below: true }) + dimV(232, 40, 154, 'h = ?', { c: 'dd', ext: 210 }), 205),
+        d: () => svg(rect(130, 40, 80, 114) + chain(100, 97, 222, 'x') + cg(170, 97) + dimV(232, 40, 154, 'h = 71.1', { c: 'dd', ext: 210 }) + T(170, 186, 'Ī = 1.5 × 10⁶ mm⁴', 'al'), 200)
+      },
+      zsec: (() => {
+        const out = poly('104,38 176,38 176,170 236,170 236,182 164,182 164,50 104,50');
+        const pcs = rect(164, 50, 12, 120) + rect(104, 38, 72, 12, 'B') + rect(164, 170, 72, 12, 'B');
+        return {
+          f: () => svg(out + dimV(84, 38, 182, '120', { side: 'l', ext: 104 }) + dimH(104, 176, 22, '60', { ext: 38 }) + dimH(164, 236, 200, '60', { ext: 182, below: true }) + TLs(184, 112, 'espesor 10 mm', 'dl'), 222),
+          d: () => svg(pcs + chain(70, 110, 262, 'x') + line(170, 18, 170, 200, 'chain') + TLs(175, 20, 'y', 'al') + cg(170, 110) + dot(140, 44) + dot(200, 176) + T(118, 72, 'II', 'dl') + T(222, 152, 'IV', 'dl') + T(170, 222, 'Ixy de cada patín = A·dx·dy', 'dl'), 232)
+        };
+      })(),
+      quarter: (() => {
+        const q = path('M110,180 L110,60 A120,120 0 0 1 230,180 Z');
+        return {
+          f: () => svg(q + axis(80, 180, 272, 'x') + line(110, 180, 194.9, 95.1, 'ink', 'stroke-width="1.4"') + TLs(124, 108, 'r = 60', '') + `<circle class="inkf" cx="110" cy="180" r="2.5"/>`, 200),
+          d: () => svg(q + axis(80, 180, 272, 'x') + chain(80, 129.1, 262) + cg(160.9, 129.1) + dimV(250, 129.1, 180, 'd = 25.5', { c: 'dd' }) + T(170, 200, 'd = 4r/3π', 'dl'), 210)
+        };
+      })()
+    };
+  })();
   const kN = (x, F, ang = -90, extra = {}) => Object.assign({ x, ang, lab: F }, extra);
   const DEF = [
     () => ({ k: 'vec', c: { F: [{ F: 250, a: 40, l: '250 N' }], comps: true } }),
@@ -521,12 +663,28 @@ const FIG = (() => {
     () => ({ k: 'sp', c: 'truss5' }),
     () => ({ k: 'sp2', c: 'pratt', o: { loads: ['B', 'C', 'D'], Pl: '10 kN', cut: true, cutline: true } }),
     () => ({ k: 'sp2', c: 'pratt', o: { loads: ['C'], Pl: '20 kN' } }),
-    () => ({ k: 'beam', c: { L: 4, x0: 60, x1: 270, y: 70, h: 215, wallTop: 30, wallBot: 120, sup: [{ x: 0, t: 'wallpin', n: 'A' }], strut: { x: 2.5, ang: 38.66 }, P: [kN(4, '6 kN')], D: [[0, 2.5, '2.5 m'], [2.5, 4, '1.5 m']] } })
+    () => ({ k: 'beam', c: { L: 4, x0: 60, x1: 270, y: 70, h: 215, wallTop: 30, wallBot: 120, sup: [{ x: 0, t: 'wallpin', n: 'A' }], strut: { x: 2.5, ang: 38.66 }, P: [kN(4, '6 kN')], D: [[0, 2.5, '2.5 m'], [2.5, 4, '1.5 m']] } }),
+    () => ({ k: 'raw', c: INE.rect }),
+    () => ({ k: 'raw', c: INE.tri }),
+    () => ({ k: 'raw', c: INE.circ }),
+    () => ({ k: 'raw', c: INE.ibeam }),
+    () => ({ k: 'raw', c: INE.ele }),
+    () => ({ k: 'raw', c: INE.semicut }),
+    () => ({ k: 'raw', c: INE.rectIy }),
+    () => ({ k: 'raw', c: INE.channel }),
+    () => ({ k: 'raw', c: INE.tube }),
+    () => ({ k: 'raw', c: INE.twoholes }),
+    () => ({ k: 'raw', c: INE.triApex }),
+    () => ({ k: 'raw', c: INE.house }),
+    () => ({ k: 'raw', c: INE.inverse }),
+    () => ({ k: 'raw', c: INE.zsec }),
+    () => ({ k: 'raw', c: INE.quarter })
   ];;
   const fn = { beam, vec, knot, incl, floor: floorB, tri };
-  window.FL = { svg, T, line, arr, pol, hatchG, hatchC, wallL, wallR, pin, roller, couple, dim, box, beam, vec, knot, incl, floorB, tri, special };
+  window.FL = { svg, T, line, arr, pol, hatchG, hatchC, wallL, wallR, pin, roller, couple, dim, box, beam, vec, knot, incl, floorB, tri, special, S };
   return (i, mode) => {
     const d = DEF[i](); if (!d) return '';
+    if (d.k === 'raw') return mode === 'd' ? d.c.d() : d.c.f();
     if (d.k === 'sp') return special[d.c](mode);
     if (d.k === 'sp2') return special[d.c](d.o, mode);
     // en DCL de plano inclinado: añade fricción por defecto si hay μ

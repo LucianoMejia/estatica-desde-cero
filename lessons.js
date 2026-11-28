@@ -38,7 +38,7 @@ const LF = (() => {
       let s = line(40, 170, 300, 18, 'dimL') + T(270, 52, 'línea de acción', 'dl');
       s += arr(110, 129, 220, 65, 'f') + T(150, 80, 'F = 50 N', 'fl');
       s += line(110, 129, 210, 129, 'dimL') + arc(110, 129, 40, 0, 30.2) + T(165, 118, '30°', '');
-      s += T(80, 150, 'Punto de aplicación', 'dl') + `<circle class="inkf" cx="110" cy="129" r="4"/>`;
+      s += T(158, 154, 'Punto de aplicación', 'dl') + `<circle class="inkf" cx="110" cy="129" r="4"/>`;
       s += T(170, 190, '50 N · 30° · hacia arriba-derecha', 'dl');
       return svg(s, 210);
     },
@@ -89,7 +89,7 @@ const LF = (() => {
       s += T(cx + 100, cy + 16, 'Fx = 50·(4/5) = 40 N', 'rdl') + TL(cx + 208, cy - 75, 'Fy = 50·(3/5)', 'rdl') + TL(cx + 208, cy - 59, '= 30 N', 'rdl');
       return svg(s, 205);
     },
-    resultante() { return vec({ F: [{ F: 200, a: 30, l: 'F₁' }, { F: 150, a: 120, l: 'F₂' }, { F: 100, a: 270, l: 'F₃' }], Rv: { x: 98.2, y: 129.9, l: 'R = 162.8 N', o: [-52, -6] } }, 'd'); },
+    resultante() { return vec({ F: [{ F: 200, a: 30, l: 'F₁' }, { F: 150, a: 120, l: 'F₂' }, { F: 100, a: 270, l: 'F₃' }], Rv: { x: 98.2, y: 129.9, l: 'R = 162.8 N', o: [48, 16] } }, 'd'); },
     paralelogramo() {
       const cx = 36, cy = 175, k = 1.8;
       const a = [80 * k, 0], b = [60 * k * Math.cos(60 * D), 60 * k * Math.sin(60 * D)];
@@ -352,7 +352,72 @@ const LF = (() => {
       s += T(170, 200, 'Las barras marcadas con 0 no llevan fuerza', 'dl');
       return svg(s, 210);
     },
-    determinada() { return special.truss5('d'); }
+    determinada() { return special.truss5('d'); },
+    /* ---- Módulo 10 ---- */
+    inQue() {
+      const { rect, cg, chain, dimH, dimV } = FL.S;
+      let s = T(170, 22, 'Misma área: 1200 mm²', '');
+      s += rect(55, 48, 30, 90) + chain(46, 93, 114, 'x') + cg(70, 93) + dimH(55, 85, 156, '20', { ext: 138 }) + dimV(36, 48, 138, '60', { side: 'l', ext: 55 });
+      s += rect(205, 78, 90, 30) + chain(196, 93, 306, 'x') + cg(250, 93) + dimH(205, 295, 130, '60', { ext: 108 }) + dimV(184, 78, 108, '20', { side: 'l', ext: 205 });
+      s += T(70, 186, 'parada', 'dl') + T(70, 206, 'I = 360 000 mm⁴', 'al');
+      s += T(250, 186, 'acostada', 'dl') + T(250, 206, 'I = 40 000 mm⁴', '');
+      return svg(s, 218);
+    },
+    inH() {
+      const { rect, cg, chain, dimH, dimV } = FL.S;
+      let s = rect(110, 45, 130, 90) + chain(98, 90, 272, 'x') + cg(175, 90);
+      s += dimH(110, 240, 160, 'b', { ext: 135 }) + dimV(88, 45, 135, 'h', { c: 'dd', side: 'l', ext: 110 });
+      s += T(170, 198, 'h es perpendicular al eje: va al cubo', 'fl');
+      return svg(s, 210);
+    },
+    inCentro() {
+      const { rect, cg, dot, chain, base, dimV, TRs } = FL.S;
+      let s = rect(155, 65, 30, 120) + rect(95, 35, 150, 30, 'B');
+      s += base(70, 185, 280, 'base') + dot(170, 50) + dot(170, 125) + TRs(88, 54, 'patín', 'dl') + TRs(148, 129, 'alma', 'dl');
+      s += chain(60, 83.3, 290) + cg(170, 83.3) + dimV(266, 83.3, 185, 'ȳ', { c: 'da' });
+      s += T(170, 216, 'ȳ = Σ A·ȳᵢ / Σ A', 'dl');
+      return svg(s, 226);
+    },
+    inSteiner() {
+      const { rect, cg, chain, axis, dimV, TLs } = FL.S;
+      let s = rect(130, 40, 100, 60) + cg(180, 70) + TLs(190, 64, 'C', '');
+      s += chain(70, 70, 288, "x'") + axis(70, 180, 290, 'x');
+      s += dimV(100, 70, 180, 'd', { c: 'dd', side: 'l' });
+      s += T(170, 212, "I = Ī + A·d²", '');
+      return svg(s, 222);
+    },
+    inHueco() {
+      const { rect, hole, axis, dimV } = FL.S;
+      let s = rect(80, 35, 180, 120) + hole(170, 95, 30) + axis(55, 155, 295, 'x');
+      s += line(208, 95, 282, 95, 'dmn') + dimV(276, 95, 155, 'd', { c: 'dd' });
+      s += T(170, 192, 'hueco: se resta su Ī y su A·d²', 'fl');
+      return svg(s, 205);
+    },
+    inGiro() {
+      const { rect, axis, dimV, cg } = FL.S;
+      let s = rect(45, 45, 70, 90) + cg(80, 90) + T(165, 96, '≡', '') + rect(205, 87, 100, 8);
+      s += axis(25, 175, 318, 'x') + dimV(255, 95, 175, 'k', { c: 'dd' });
+      s += T(170, 208, 'misma A y mismo I', 'dl');
+      return svg(s, 218);
+    },
+    exT() {
+      const { rect, cg, dot, chain, base, dimH, dimV, TLs } = FL.S;
+      let s = rect(155, 65, 30, 120) + rect(95, 35, 150, 30, 'B') + base(60, 185, 290);
+      s += dimH(95, 245, 20, '100', { ext: 35 }) + dimV(292, 35, 65, '20', { ext: 245 }) + dimV(292, 65, 185, '80', { ext2: 185 }) + dimH(155, 185, 205, '20', { ext: 185, below: true });
+      s += chain(60, 83.3, 266) + cg(170, 83.3) + dot(170, 50) + dot(170, 125);
+      s += line(173, 125, 214, 125, 'dmn') + dimV(208, 83.3, 125, 'd₁', { c: 'dd' });
+      s += line(173, 50, 266, 50, 'dmn') + line(261, 83.3, 266, 83.3, 'dmn') + dimV(260, 50, 83.3, 'd₂', { c: 'dd' });
+      s += dimV(78, 83.3, 185, 'ȳ = 67.8', { c: 'da', side: 'l' });
+      return svg(s, 228);
+    },
+    exPlaca() {
+      const { rect, hole, axis, dimH, dimV, TLs } = FL.S;
+      let s = rect(80, 30, 180, 120) + hole(170, 90, 30) + axis(55, 150, 298, 'x');
+      s += line(170, 90, 191.2, 68.8, 'ink', 'stroke-width="1.4"') + line(191.2, 68.8, 222, 16, 'dmn') + TLs(225, 16, 'r = 20', '');
+      s += dimH(80, 260, 176, '120', { ext: 150, below: true }) + dimV(62, 30, 150, '80', { side: 'l', ext: 80 });
+      s += line(208, 90, 284, 90, 'dmn') + dimV(278, 90, 150, 'd = 40', { c: 'dd' });
+      return svg(s, 205);
+    }
   };
   return name => (F[name] ? F[name]() : '');
 })();
@@ -403,14 +468,19 @@ const QUIZ = {
     { q: 'Supusiste una barra en tensión y te salió −12 kN. ¿Qué significa?', o: ['12 kN en tensión', '12 kN en compresión', 'Error de cálculo', 'Barra de fuerza cero'], c: 1, e: 'Negativo con la suposición de tensión significa compresión.' },
     { q: 'A un nodo sin carga llegan dos barras no colineales. ¿Cuánto valen sus fuerzas?', o: ['Iguales y distintas de cero', 'Ambas cero', 'Depende de la carga total', 'Una es cero'], c: 1, e: 'Con dos direcciones distintas y sin carga, la única forma de cumplir ΣF = 0 es que ambas sean cero.' },
     { q: 'Una armadura tiene 9 barras, 6 nodos y 3 reacciones. ¿Es determinada?', o: ['Sí, b + r = 2n', 'No, sobran barras', 'No, faltan barras', 'No se puede saber'], c: 0, e: 'b + r = 9 + 3 = 12 = 2·6.' }
+  ],
+  m10: [
+    { q: 'Un rectángulo de 60 mm de base y 20 mm de altura. ¿Cuánto vale su momento de inercia respecto al eje centroidal horizontal?', o: ['40 000 mm⁴', '360 000 mm⁴', '1200 mm⁴', '120 000 mm⁴'], c: 0, e: 'Ī = b·h³/12 = 60·20³/12 = 40 000 mm⁴. La medida que va al cubo es la altura, perpendicular al eje.' },
+    { q: 'Una pieza tiene Ī = 50 000 mm⁴, A = 1000 mm² y su centroide está a 10 mm del eje pedido. ¿Cuánto vale I?', o: ['60 000 mm⁴', '150 000 mm⁴', '50 000 mm⁴', '10 050 000 mm⁴'], c: 1, e: 'Steiner: I = Ī + A·d² = 50 000 + 1000·10² = 150 000 mm⁴.' },
+    { q: '¿Cómo se trata un agujero en una sección compuesta?', o: ['Se ignora', 'Se le resta su Ī y también su A·d²', 'Se le resta solo su Ī', 'Se suma como cualquier pieza'], c: 1, e: 'El agujero es una pieza con área negativa: se resta completo, su Ī y su A·d².' }
   ]
 };
 
 /* ===== Lógica de la ruta de aprendizaje ===== */
 (() => {
-  const ORDER = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9'];
-  const NAMES = { m1: 'Bases', m2: 'Vectores', m3: 'Partícula', m4: 'DCL', m5: 'Momento', m6: 'Cuerpo rígido', m7: 'Cargas dist.', m8: 'Fricción', m9: 'Armaduras' };
-  const TEMA = { m1: 'vec', m2: 'vec', m3: 'par', m4: 'rig', m5: 'mom', m6: 'rig', m7: 'dis', m8: 'fri', m9: 'arm' };
+  const ORDER = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10'];
+  const NAMES = { m1: 'Bases', m2: 'Vectores', m3: 'Partícula', m4: 'DCL', m5: 'Momento', m6: 'Cuerpo rígido', m7: 'Cargas dist.', m8: 'Fricción', m9: 'Armaduras', m10: 'Inercia' };
+  const TEMA = { m1: 'vec', m2: 'vec', m3: 'par', m4: 'rig', m5: 'mom', m6: 'rig', m7: 'dis', m8: 'fri', m9: 'arm', m10: 'ine' };
   const KEY = 'estatica-ruta-v1';
   let passed = {};
   try { passed = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
@@ -432,7 +502,7 @@ const QUIZ = {
         '<p class="qfb" hidden></p></fieldset>').join('') +
       '<div class="quiz-act"><button type="button" class="btn-main q-check">Comprobar respuestas</button>' + (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-sec q-skip">Saltar al siguiente sin responder</button>' : '') + '<span class="q-msg" aria-live="polite"></span></div>' +
       '<div class="quiz-done" hidden><p><b>¡Módulo completado!</b> Ya puedes seguir.</p><div class="quiz-links">' +
-      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html">Ir al banco de 50 ejercicios →</a>') +
+      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html">Ir al banco de 65 ejercicios →</a>') +
       '<a class="btn-sec" href="ejercicios.html#' + TEMA[id] + '">Practicar más de este tema</a></div></div>';
     box.querySelector('.q-check').onclick = () => {
       let ok = 0;
@@ -485,6 +555,10 @@ const QUIZ = {
     if (scroll) document.getElementById('ruta').scrollIntoView({ block: 'start' });
   }
   show(current, false);
+  window.estaticaShowModule = (id, scroll) => { if (ORDER.includes(id)) show(id, scroll !== false); };
+  const fromHash = () => { const h = location.hash.slice(1); if (ORDER.includes(h)) show(h, true); };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 })();
 
 /* ===== Laboratorio de momento ===== */
@@ -523,5 +597,38 @@ const QUIZ = {
   }
   mx.addEventListener('input', draw); ma.addEventListener('input', draw);
   document.querySelectorAll('#mom-lab [data-p]').forEach(b => b.onclick = () => { const [x, a] = b.dataset.p.split(','); mx.value = x; ma.value = a; draw(); });
+  draw();
+})();
+
+/* ===== Laboratorio de momento de inercia ===== */
+(() => {
+  const svgEl = document.getElementById('ilab');
+  if (!svgEl) return;
+  const { T, line } = FL;
+  const ib = document.getElementById('ib'), ih = document.getElementById('ih'), idd = document.getElementById('idd'), out = document.getElementById('ires');
+  const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const ax = 188, cx = 150;
+  function draw() {
+    const b = Number(ib.value), h = Number(ih.value), d = Number(idd.value);
+    document.getElementById('ibo').textContent = b + ' mm';
+    document.getElementById('iho').textContent = h + ' mm';
+    document.getElementById('ido').textContent = d + ' mm' + (d === 0 ? ' (el eje pasa por el centroide)' : '');
+    const cy = ax - d;
+    const { rect, cg, chain, axis, dimV, dimH, TRs } = FL.S;
+    let s = axis(14, ax, 318) + TRs(318, ax + 18, 'eje x', 'dl');
+    s += rect(cx - b / 2, cy - h / 2, b, h) + chain(cx - b / 2 - 4, cy, 300) + TRs(326, cy - 6, d === 0 ? "x' = x" : "x'", 'al') + cg(cx, cy, 5);
+    if (d > 0) s += line(cx + b / 2 + 3, cy, cx + b / 2 + 24, cy, 'dmn') + dimV(cx + b / 2 + 18, cy, ax, 'd', { c: 'dd' });
+    s += dimH(cx - b / 2, cx + b / 2, cy - h / 2 - 12, 'b = ' + b, { ext: cy - h / 2 });
+    s += dimV(cx - b / 2 - 14, cy - h / 2, cy + h / 2, 'h = ' + h, { c: 'dd', side: 'l', ext: cx - b / 2 });
+    svgEl.innerHTML = s;
+    const A = b * h, Ib = b * h * h * h / 12, Ad = A * d * d, I = Ib + Ad, p = 100 * Ib / I;
+    out.innerHTML = '<div class="big">I = ' + fmt(I) + ' mm⁴</div>' +
+      '<div class="ibar" aria-hidden="true"><i style="width:' + p + '%"></i><i style="width:' + (100 - p) + '%"></i></div>' +
+      '<div class="small"><b class="pos">Ī = b·h³/12 = ' + fmt(Ib) + '</b> · ' + Math.round(p) + '%</div>' +
+      '<div class="small"><b class="gd">A·d² = ' + fmt(A) + ' · ' + d + '² = ' + fmt(Ad) + '</b> · ' + Math.round(100 - p) + '%</div>' +
+      (d === 0 ? '<div class="small">Solo queda Ī: es el valor mínimo posible.</div>' : Ad > Ib ? '<div class="small">Estar lejos del eje aporta más que la forma de la pieza.</div>' : '');
+  }
+  [ib, ih, idd].forEach(el => el.addEventListener('input', draw));
+  document.querySelectorAll('#in-lab [data-ip]').forEach(btn => btn.onclick = () => { const [b, h, d] = btn.dataset.ip.split(','); ib.value = b; ih.value = h; idd.value = d; draw(); });
   draw();
 })();
