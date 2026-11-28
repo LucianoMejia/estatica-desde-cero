@@ -502,8 +502,8 @@ const QUIZ = {
         '<p class="qfb" hidden></p></fieldset>').join('') +
       '<div class="quiz-act"><button type="button" class="btn-main q-check">Comprobar respuestas</button>' + (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-sec q-skip">Saltar al siguiente sin responder</button>' : '') + '<span class="q-msg" aria-live="polite"></span></div>' +
       '<div class="quiz-done" hidden><p><b>¡Módulo completado!</b> Ya puedes seguir.</p><div class="quiz-links">' +
-      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html">Ir al banco de 65 ejercicios →</a>') +
-      '<a class="btn-sec" href="ejercicios.html#' + TEMA[id] + '">Practicar más de este tema</a></div></div>';
+      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html?v=20261128f">Ir al banco de 65 ejercicios →</a>') +
+      '<a class="btn-sec" href="ejercicios.html?v=20261128f#' + TEMA[id] + '">Practicar más de este tema</a></div></div>';
     box.querySelector('.q-check').onclick = () => {
       let ok = 0;
       qs.forEach((q, i) => {

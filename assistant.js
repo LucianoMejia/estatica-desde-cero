@@ -21,7 +21,9 @@
     return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
   };
   const PAGE = /ejercicios\.html/.test(location.pathname) ? 'ej' : /material\.html/.test(location.pathname) ? 'mat' : 'idx';
-  const modLink = m => (PAGE === 'idx' ? '#' : './#') + m;
+  const VER = (document.querySelector('script[src*="assistant.js?v="]') || { src: '' }).src.split('?v=')[1] || '';
+  const Q = VER ? '?v=' + VER : '';
+  const modLink = m => (PAGE === 'idx' ? '#' : './' + Q + '#') + m;
 
   /* ---------- glosario ---------- */
   const MOD = { m1: 'Las bases', m2: 'Vectores', m3: 'Equilibrio de una partícula', m4: 'Diagrama de cuerpo libre', m5: 'Momento de una fuerza', m6: 'Cuerpo rígido', m7: 'Cargas distribuidas', m8: 'Fricción', m9: 'Armaduras', m10: 'Momento de inercia' };
@@ -241,7 +243,7 @@
     return `<a class="asst-go" href="${modLink(m)}" data-mod="${m}">${esc(label || ('Ver en la guía: ' + MOD[m]))} →</a>`;
   }
   function exLink(n) {
-    return PAGE === 'ej' ? `<a class="asst-go" href="#ej-${n}" data-ej="${n}">Ir al ejercicio #${n} →</a>` : `<a class="asst-go" href="ejercicios.html#ej-${n}">Abrir ejercicio #${n} →</a>`;
+    return PAGE === 'ej' ? `<a class="asst-go" href="#ej-${n}" data-ej="${n}">Ir al ejercicio #${n} →</a>` : `<a class="asst-go" href="ejercicios.html${Q}#ej-${n}">Abrir ejercicio #${n} →</a>`;
   }
   function glossCard(g, how) {
     let h = `<div class="asst-card"><b class="asst-t">${esc(g.t)}</b><p>${esc(g.d)}</p>`;
@@ -284,7 +286,7 @@
         out.push(`<p>${tema ? 'Ejercicios de ' + esc(MOD[TEMA_MOD[tema]] || 'este tema').toLowerCase() : 'Algunos ejercicios'} para practicar:</p>` + pick.map(d => `<div class="asst-card"><b class="asst-t">${d.title} · ${'●'.repeat(d.lvl)}${'○'.repeat(3 - d.lvl)}</b><p>${esc(d.text)}</p>${exLink(d.n)}</div>`).join(''));
       } else {
         const tm = tema ? TEMA_MOD[tema] : null;
-        out.push(`<p>Los ejercicios están en la página Ejercicios${tema ? ', filtrados por tema' : ''}.</p><a class="asst-go" href="ejercicios.html${tema ? '#' + tema : ''}">Abrir ejercicios →</a>` + (tm ? linkModule(tm, 'Y el ejemplo resuelto del módulo') : ''));
+        out.push(`<p>Los ejercicios están en la página Ejercicios${tema ? ', filtrados por tema' : ''}.</p><a class="asst-go" href="ejercicios.html${Q}${tema ? '#' + tema : ''}">Abrir ejercicios →</a>` + (tm ? linkModule(tm, 'Y el ejemplo resuelto del módulo') : ''));
       }
       if (bg && bg.s >= 3 && bg.g.p) out.push(glossCard(bg.g, true));
       return out.join('');
@@ -329,7 +331,7 @@
     if (tema) {
       const ej = DOCS.filter(d => d.kind === 'ej' && d.t === tema).slice(0, 2);
       if (ej.length) h += `<p class="asst-sub">Para practicar:</p>` + ej.map(d => `<div class="asst-card asst-mini"><b class="asst-t">${d.title}</b><p>${esc(d.text)}</p>${exLink(d.n)}</div>`).join('');
-      else h += `<a class="asst-go" href="ejercicios.html#${tema}">Practicar este tema →</a>`;
+      else h += `<a class="asst-go" href="ejercicios.html${Q}#${tema}">Practicar este tema →</a>`;
     }
     if (host.matches('.ej')) h += `<p class="asst-sub">Consejo:</p><p>Primero usa el botón «Pista». Si sigues trabado, abre la solución paso por paso y compárala con lo que hiciste.</p>`;
     return h;
