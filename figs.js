@@ -609,6 +609,20 @@ const FIG = (() => {
           f: () => svg(q + axis(80, 180, 272, 'x') + line(110, 180, 194.9, 95.1, 'ink', 'stroke-width="1.4"') + TLs(124, 108, 'r = 60', '') + `<circle class="inkf" cx="110" cy="180" r="2.5"/>`, 200),
           d: () => svg(q + axis(80, 180, 272, 'x') + chain(80, 129.1, 262) + cg(160.9, 129.1) + dimV(250, 129.1, 180, 'd = 25.5', { c: 'dd' }) + T(170, 200, 'd = 4r/3π', 'dl'), 210)
         };
+      })(),
+      claseL: (() => {
+        const out = poly('110,40 155,40 155,145 200,145 200,190 110,190');
+        return {
+          f: () => svg(out + dimH(110, 155, 24, '3 cm', { ext: 40 }) + dimH(110, 200, 210, '6 cm', { ext: 190, below: true }) + dimV(88, 40, 190, '10 cm', { side: 'l', ext: 110 }) + dimV(222, 145, 190, '3 cm', { ext: 200 }) + dimV(222, 40, 145, '7 cm', { ext1: 155 }), 230),
+          d: () => svg(rect(110, 40, 45, 105) + rect(155, 145, 45, 45, 'B') + rect(110, 145, 45, 45, 'B') + dot(132.5, 92.5) + dot(155, 167.5) + TLs(160, 70, '1', '') + T(178, 138, '2', '') + chain(80, 127.1, 252, "x'") + cg(142.9, 127.1) + line(136, 92.5, 246, 92.5, 'dmn') + line(158, 167.5, 246, 167.5, 'dmn') + dimV(240, 92.5, 127.1, 'd₁ = 2.31', { c: 'dd' }) + dimV(240, 127.1, 167.5, 'd₂ = 2.69', { c: 'dd' }) + dimV(94, 127.1, 190, 'ȳ = 4.19', { c: 'da', side: 'l' }) + base(80, 190, 252), 215)
+        };
+      })(),
+      claseHueco: (() => {
+        const out = poly('70,40 280,40 175,180 70,180');
+        return {
+          f: () => svg(out + hole(122.5, 110, 35) + dimH(70, 280, 22, '6 in', { ext: 40 }) + dimH(70, 175, 202, '3 in', { ext: 180, below: true }) + dimV(50, 40, 180, '4 in', { side: 'l', ext: 70 }) + line(122.5, 110, 147.3, 85.3, 'ink', 'stroke-width="1.4"') + TLs(150, 80, 'r = 1 in', '') + TLs(214, 110, 'hueco centrado', 'dl') + TLs(214, 126, 'en el rectángulo', 'dl'), 220),
+          d: () => svg(rect(70, 40, 105, 140) + poly('175,40 280,40 175,180', 'B') + hole(122.5, 110, 35) + dot(210, 86.7) + T(96, 60, '1', '') + T(232, 62, '2', '') + T(122.5, 160, '3 (hueco)', 'dl') + chain(46, 100.6, 300, "x'") + cg(157.8, 100.6) + line(213, 86.7, 272, 86.7, 'dmn') + dimV(266, 86.7, 100.6, '0.40', { c: 'dd' }) + dimV(58, 100.6, 110, '0.27', { c: 'dd', side: 'l' }) + base(46, 180, 300), 205)
+        };
       })()
     };
   })();
@@ -678,7 +692,9 @@ const FIG = (() => {
     () => ({ k: 'raw', c: INE.house }),
     () => ({ k: 'raw', c: INE.inverse }),
     () => ({ k: 'raw', c: INE.zsec }),
-    () => ({ k: 'raw', c: INE.quarter })
+    () => ({ k: 'raw', c: INE.quarter }),
+    () => ({ k: 'raw', c: INE.claseL }),
+    () => ({ k: 'raw', c: INE.claseHueco })
   ];;
   const fn = { beam, vec, knot, incl, floor: floorB, tri };
   window.FL = { svg, T, line, arr, pol, hatchG, hatchC, wallL, wallR, pin, roller, couple, dim, box, beam, vec, knot, incl, floorB, tri, special, S };

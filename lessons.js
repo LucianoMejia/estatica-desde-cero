@@ -502,8 +502,8 @@ const QUIZ = {
         '<p class="qfb" hidden></p></fieldset>').join('') +
       '<div class="quiz-act"><button type="button" class="btn-main q-check">Comprobar respuestas</button>' + (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-sec q-skip">Saltar al siguiente sin responder</button>' : '') + '<span class="q-msg" aria-live="polite"></span></div>' +
       '<div class="quiz-done" hidden><p><b>¡Módulo completado!</b> Ya puedes seguir.</p><div class="quiz-links">' +
-      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html?v=20261128g">Ir al banco de 65 ejercicios →</a>') +
-      '<a class="btn-sec" href="ejercicios.html?v=20261128g#' + TEMA[id] + '">Practicar más de este tema</a></div></div>';
+      (ORDER.indexOf(id) < ORDER.length - 1 ? '<button type="button" class="btn-main q-next">Siguiente: ' + NAMES[ORDER[ORDER.indexOf(id) + 1]] + ' →</button>' : '<a class="btn-main" href="ejercicios.html?v=20261128i">Ir al banco de 67 ejercicios →</a>') +
+      '<a class="btn-sec" href="ejercicios.html?v=20261128i#' + TEMA[id] + '">Practicar más de este tema</a></div></div>';
     box.querySelector('.q-check').onclick = () => {
       let ok = 0;
       qs.forEach((q, i) => {
@@ -631,4 +631,37 @@ const QUIZ = {
   [ib, ih, idd].forEach(el => el.addEventListener('input', draw));
   document.querySelectorAll('#in-lab [data-ip]').forEach(btn => btn.onclick = () => { const [b, h, d] = btn.dataset.ip.split(','); ib.value = b; ih.value = h; idd.value = d; draw(); });
   draw();
+})();
+
+/* ===== Ejemplo guiado de momento de inercia (tabla paso a paso) ===== */
+(() => {
+  const root = document.getElementById('in-guia');
+  if (!root) return;
+  const steps = [...root.querySelectorAll('.gt-x')];
+  const last = steps.length - 1;
+  const cells = [...root.querySelectorAll('[data-s]')].filter(e => !e.classList.contains('gt-x'));
+  const layers = [...root.querySelectorAll('.gt-l')];
+  const dots = root.querySelector('.gt-dots');
+  const prev = root.querySelector('.gt-prev'), next = root.querySelector('.gt-next');
+  dots.innerHTML = steps.map(() => '<i></i>').join('');
+  const inSteps = (spec, n) => spec.split(',').some(p => { const [a, b] = p.split('-').map(Number); return b === undefined ? n === a : n >= a && n <= b; });
+  let cur = 0;
+  function go(n, focus) {
+    cur = Math.max(0, Math.min(last, n));
+    steps.forEach((s, i) => s.classList.toggle('on', i === cur));
+    cells.forEach(c => { const s = Number(c.dataset.s); c.classList.toggle('on', s <= cur); c.classList.toggle('new', s === cur); });
+    layers.forEach(l => l.classList.toggle('on', inSteps(l.dataset.steps, cur)));
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i <= cur));
+    prev.disabled = cur === 0;
+    next.textContent = cur === last ? 'Volver a empezar ↺' : 'Siguiente →';
+    if (focus) { const nw = root.querySelector('.gt-c.new, .gt-res.new'); if (nw && matchMedia('(max-width: 760px)').matches) nw.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  }
+  prev.addEventListener('click', () => go(cur - 1, true));
+  next.addEventListener('click', () => go(cur === last ? 0 : cur + 1, true));
+  root.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+  });
+  go(0);
 })();
