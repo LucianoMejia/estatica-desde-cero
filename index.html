@@ -12,12 +12,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Ruta de aprendizaje de estática: módulos con ejemplos gráficos y preguntas para avanzar.">
-<link rel="stylesheet" href="styles.css?v=20261128f">
+<link rel="stylesheet" href="styles.css?v=20261128g">
 <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
 <body>
-<div class="nav-wrap"><nav class="glass" aria-label="Secciones"><span class="brand">Estática</span><div class="tabs-nav"><a href="./?v=20261128f" aria-current="page">Aprende</a><a href="ejercicios.html?v=20261128f">Ejercicios</a><a href="material.html?v=20261128f">Videos y fórmulas</a></div><div class="prog" title="Módulos completados"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="track" cx="13" cy="13" r="10"/><circle class="val" id="ring" cx="13" cy="13" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg><span id="progtxt">0/10</span></div></nav></div>
+<div class="nav-wrap"><nav class="glass" aria-label="Secciones"><span class="brand">Estática</span><div class="tabs-nav"><a href="./?v=20261128g" aria-current="page">Aprende</a><a href="ejercicios.html?v=20261128g">Ejercicios</a><a href="material.html?v=20261128g">Videos y fórmulas</a></div><div class="prog" title="Módulos completados"><svg viewBox="0 0 26 26" aria-hidden="true"><circle class="track" cx="13" cy="13" r="10"/><circle class="val" id="ring" cx="13" cy="13" r="10" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg><span id="progtxt">0/10</span></div></nav></div>
 <main>
   <header class="page-hero glass">
     <span class="num">RUTA DE APRENDIZAJE</span>
@@ -486,16 +486,17 @@
     <div class="concept"><div class="ctext"><h3>3. La medida que va al cubo</h3><p>En la fórmula del rectángulo, la medida que va al cubo es la <b>perpendicular al eje</b>. Para \(I_x\) (eje horizontal) es la altura. Para \(I_y\) se intercambian.</p><div class="formula">\(\bar I_x = \dfrac{b\,h^3}{12}\qquad \bar I_y = \dfrac{h\,b^3}{12}\)</div><p class="mini"><b>Error típico:</b> poner al cubo la base. Pregúntate siempre cuál medida se aleja del eje.</p></div><div class="fig" data-lf="inH"></div></div>
     <div class="concept wide"><div class="ctext"><h3>4. Tabla de figuras básicas</h3><p>No tienes que deducir estas fórmulas: salen de tablas. En los dibujos, la línea punteada es el eje <b>centroidal</b> y la línea gruesa es la <b>base o borde</b>.</p></div>
       <div class="tbl"><table>
-        <thead><tr><th>Figura</th><th>Dibujo</th><th>Centroidal \(\bar I_x\)</th><th>Base o borde</th><th>Centroide</th></tr></thead>
+        <thead><tr><th>Figura</th><th>Dibujo</th><th>Área \(A\)</th><th>Centroidal \(\bar I_x\)</th><th>Base o borde</th><th>Centroide</th></tr></thead>
         <tbody>
-          <tr><td>Rectángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><rect class="secA" x="22" y="10" width="40" height="30"/><line class="chain" x1="8" y1="25" x2="76" y2="25"/><line class="axl" x1="8" y1="40" x2="76" y2="40"/></svg></td><td>\(\dfrac{b h^3}{12}\)</td><td>\(\dfrac{b h^3}{3}\)</td><td>\(h/2\)</td></tr>
-          <tr><td>Triángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><polygon class="secA" points="20,42 64,42 42,9"/><line class="chain" x1="8" y1="31" x2="76" y2="31"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(\dfrac{b h^3}{36}\)</td><td>\(\dfrac{b h^3}{12}\)</td><td>\(h/3\) desde la base</td></tr>
-          <tr><td>Círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="17"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\dfrac{\pi r^4}{4}\)</td><td>—</td><td>En el centro</td></tr>
-          <tr><td>Semicírculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M22,42 A20,20 0 0 1 62,42 Z"/><line class="chain" x1="8" y1="33.5" x2="76" y2="33.5"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(0.1098\,r^4\)</td><td>\(\dfrac{\pi r^4}{8}\) (diámetro)</td><td>\(\dfrac{4r}{3\pi}\) del diámetro</td></tr>
-          <tr><td>Cuarto de círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M28,46 L28,12 A34,34 0 0 1 62,46 Z"/><line class="chain" x1="8" y1="31.6" x2="76" y2="31.6"/><line class="axl" x1="8" y1="46" x2="76" y2="46"/></svg></td><td>\(0.0549\,r^4\)</td><td>\(\dfrac{\pi r^4}{16}\) (borde recto)</td><td>\(\dfrac{4r}{3\pi}\) de cada borde</td></tr>
-          <tr><td>Anillo o tubo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="18"/><circle class="hole2" cx="42" cy="27" r="9"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\dfrac{\pi (R^4 - r^4)}{4}\)</td><td>—</td><td>En el centro</td></tr>
+          <tr><td>Rectángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><rect class="secA" x="22" y="10" width="40" height="30"/><line class="chain" x1="8" y1="25" x2="76" y2="25"/><line class="axl" x1="8" y1="40" x2="76" y2="40"/></svg></td><td>\(b\,h\)</td><td>\(\dfrac{b h^3}{12}\)</td><td>\(\dfrac{b h^3}{3}\)</td><td>\(h/2\)</td></tr>
+          <tr><td>Triángulo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><polygon class="secA" points="20,42 64,42 42,9"/><line class="chain" x1="8" y1="31" x2="76" y2="31"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(\dfrac{b\,h}{2}\)</td><td>\(\dfrac{b h^3}{36}\)</td><td>\(\dfrac{b h^3}{12}\)</td><td>\(h/3\) desde la base</td></tr>
+          <tr><td>Círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="17"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\pi r^2\)</td><td>\(\dfrac{\pi r^4}{4}\)</td><td>—</td><td>En el centro</td></tr>
+          <tr><td>Semicírculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M22,42 A20,20 0 0 1 62,42 Z"/><line class="chain" x1="8" y1="33.5" x2="76" y2="33.5"/><line class="axl" x1="8" y1="42" x2="76" y2="42"/></svg></td><td>\(\dfrac{\pi r^2}{2}\)</td><td>\(0.1098\,r^4\)</td><td>\(\dfrac{\pi r^4}{8}\) (diámetro)</td><td>\(\dfrac{4r}{3\pi}\) del diámetro</td></tr>
+          <tr><td>Cuarto de círculo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><path class="secA" d="M28,46 L28,12 A34,34 0 0 1 62,46 Z"/><line class="chain" x1="8" y1="31.6" x2="76" y2="31.6"/><line class="axl" x1="8" y1="46" x2="76" y2="46"/></svg></td><td>\(\dfrac{\pi r^2}{4}\)</td><td>\(0.0549\,r^4\)</td><td>\(\dfrac{\pi r^4}{16}\) (borde recto)</td><td>\(\dfrac{4r}{3\pi}\) de cada borde</td></tr>
+          <tr><td>Anillo o tubo</td><td><svg viewBox="0 0 84 54" aria-hidden="true"><circle class="secA" cx="42" cy="27" r="18"/><circle class="hole2" cx="42" cy="27" r="9"/><line class="chain" x1="8" y1="27" x2="76" y2="27"/></svg></td><td>\(\pi (R^2 - r^2)\)</td><td>\(\dfrac{\pi (R^4 - r^4)}{4}\)</td><td>—</td><td>En el centro</td></tr>
         </tbody>
       </table></div>
+      <p class="mini"><b>Para qué sirve el área:</b> la necesitas para ubicar el centroide (\(\bar y = \Sigma A_i \bar y_i / \Sigma A_i\)) y para el término \(A\,d^2\) de Steiner.</p>
       <p class="mini"><b>Momento polar del círculo:</b> \(J = \pi r^4/2\). Para \(I_y\) del rectángulo usa \(h b^3/12\).</p>
     </div>
     <div class="concept"><div class="ctext"><h3>5. Centroide de una figura compuesta</h3><p>Si la sección está hecha de varias piezas, primero hay que saber dónde está su centroide. Mide la altura del centroide de cada pieza desde la base y haz un promedio pesado por el área:</p><div class="formula">\(\bar y = \dfrac{\Sigma A_i\,\bar y_i}{\Sigma A_i}\)</div><p class="mini"><b>Comprobación rápida:</b> el centroide queda más cerca de donde hay más área. En una T, queda cerca del patín.</p></div><div class="fig" data-lf="inCentro"></div></div>
@@ -579,9 +580,9 @@
     </a>
   </div>
 </footer>
-<script src="figs.js?v=20261128f"></script>
-<script src="lessons.js?v=20261128f"></script>
-<script src="bank.js?v=20261128f"></script>
-<script src="assistant.js?v=20261128f"></script>
+<script src="figs.js?v=20261128g"></script>
+<script src="lessons.js?v=20261128g"></script>
+<script src="bank.js?v=20261128g"></script>
+<script src="assistant.js?v=20261128g"></script>
 </body>
 </html>
